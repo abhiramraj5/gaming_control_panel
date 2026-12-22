@@ -1,4 +1,4 @@
-"""Independent 1-Click Setup Wizard for Gaming Control Panel (v1.1.0).
+"""Independent 1-Click Setup Wizard for Gaming Control Panel (v1.1.1).
 
 Idea by razzprime23 | Built with Antigravity | MIT License | Zero telemetry
 """

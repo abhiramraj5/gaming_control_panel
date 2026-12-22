@@ -1,4 +1,4 @@
-"""CLI & interactive menu for Gaming Control Panel v1.1.0 (All-Laptop AI, zero-telemetry)."""
+"""CLI & interactive menu for Gaming Control Panel v1.1.1 (All-Laptop AI, zero-telemetry)."""
 
 from __future__ import annotations
 

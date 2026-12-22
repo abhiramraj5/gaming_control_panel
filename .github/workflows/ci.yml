@@ -1,0 +1,35 @@
+name: Gaming Control Panel CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify CLI version
+        run: python main.py --cli --version
+      - name: Verify PowerShell AST and no EXE/GUI binaries
+        shell: pwsh
+        run: |
+          $exes = Get-ChildItem -Recurse -File -Include *.exe, *.dll, *.spec
+          if ($exes) { throw "Unexpected binary artifacts found: $($exes.Name -join ', ')" }
+          foreach ($ps in @('GamingControlPanel.ps1', 'scripts\UniversalGraphicOptimizer.ps1')) {
+            $t = $null; $e = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $ps).Path, [ref]$t, [ref]$e)
+            if ($e -and $e.Count -gt 0) { throw "AST error in ${ps}: $($e[0].Message)" }
+          }
+          Write-Host "CI checks OK: no EXE/DLL binaries, PowerShell AST clean."

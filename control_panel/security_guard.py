@@ -1,9 +1,8 @@
-"""Security hardening: Windows DPAPI encrypted vault, SHA-256 integrity manifest & URL allowlist.
+"""Security hardening: Windows DPAPI encrypted vault, SHA-256 asset checks & URL allowlist.
 
-Honest engineering note: local software running on an end-user PC cannot be mathematically
-immune to expert reverse engineering. Real IP protection combines a PRIVATE source repository
-with a PUBLIC binary release repo, zero embedded secrets/PII, DPAPI-encrypted local user state,
-SHA-256 asset verification, and strict network/command allowlisting.
+Design: transparent open-source .bat + PowerShell + Python stdlib toolkit (no opaque binaries),
+zero embedded secrets/PII, DPAPI-encrypted local user permissions, SHA-256 asset verification,
+and strict network/command allowlisting.
 """
 
 from __future__ import annotations

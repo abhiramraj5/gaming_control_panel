@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    Gaming Control Panel v1.1.0 — Mod-Style PowerShell/CMD Console Toolkit
+    Gaming Control Panel v1.1.1 — Mod-Style PowerShell/CMD Console Toolkit
     Idea by razzprime23 | Built with Antigravity | Zero Telemetry | MIT License
 #>
 [CmdletBinding()]
@@ -17,7 +17,7 @@ Set-Location $ScriptRoot
 function Write-Banner {
     Write-Host ''
     Write-Host '  ====================================================================' -ForegroundColor DarkCyan
-    Write-Host '    GAMING CONTROL PANEL v1.1.0  (Console / PowerShell Mod Toolkit)' -ForegroundColor Cyan
+    Write-Host '    GAMING CONTROL PANEL v1.1.1  (Console / PowerShell Mod Toolkit)' -ForegroundColor Cyan
     Write-Host '    Idea: razzprime23  |  Built w/ Antigravity  |  Zero Telemetry' -ForegroundColor DarkGray
     Write-Host '  ====================================================================' -ForegroundColor DarkCyan
 }

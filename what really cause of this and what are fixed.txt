@@ -1,25 +1,24 @@
 ================================================================================
-GAMING CONTROL PANEL (v1.1.0) - ROOT CAUSES, ARCHITECTURE & PROTECTIONS
+GAMING CONTROL PANEL (v1.1.1) - ROOT CAUSES, ARCHITECTURE & PROTECTIONS
 ================================================================================
-Idea by: razzprime23 | Built with: Antigravity | Mod-Style Console Toolkit
+Idea by: razzprime23 | Built with: Antigravity | 1-Click .BAT Console Toolkit
 
-1. Why v1.1.0 Replaced the Tkinter GUI & .EXE With a .BAT + PowerShell Toolkit:
-   - PyInstaller .EXE bundles weigh ~12.5 MB and frequently trigger Windows
-     SmartScreen or heuristic AV false positives because they are unsigned.
-   - Cluttered multi-tab GUI panels hide what commands actually run and feel
-     heavier than a clean mod toolkit.
-   - Plain-text .bat + PowerShell 5.1 + Python 3.10+ stdlib scripts weigh under
-     250 KB, launch instantaneously from '1-Click Gaming Control Panel.bat',
-     print crisp [OK]/[INFO]/[WARN]/[FIX]/[TIP] replies, include [P] for a
-     direct PowerShell/CMD shell, and are 100% auditable by any user.
+1. Why One .BAT + PowerShell Toolkit Is the Best Design:
+   - Single double-click entrypoint: '1-Click Gaming Control Panel.bat'.
+   - Zero desktop UI clutter, zero bundled binaries, zero SmartScreen/AV false
+     positives, tiny footprint, and instant readability for easy maintenance.
+   - Crisp [OK]/[INFO]/[WARN]/[FIX]/[TIP] console replies plus [P] for a direct
+     PowerShell/CMD shell inside the toolkit folder.
+   - One public GitHub repository with unit tests and Windows CI — simple to
+     maintain, clone, update, and verify.
 
 2. Unification (2-in-1 Safe Workflow):
-   - Combines Universal Game Graphic Optimizer (35 engines, PE32/PE32+ import
+   - Unites Universal Game Graphic Optimizer (35 engines, PE32/PE32+ import
      table DLL inspector, 22 official 2000-2026 redistributables, 10 distributors)
-     + Smart Game Optimizer (EDID 0xFD VRR, Dual-Mode Gaming/Work/Battery/Record,
-     opt-in NVIDIA App MCP / AMD Adrenalin / Intel Graphics, SQLite FTS5 RAG,
-     optional Ollama phi4-mini with keep_alive=0, journal-backed service pause &
-     restore, protected bloatware audit, and post-game laptop health review).
+     and Smart Game Optimizer (EDID 0xFD VRR, Dual-Mode Gaming/Work/Battery/
+     Record, opt-in NVIDIA App MCP / AMD Adrenalin / Intel Graphics, SQLite FTS5
+     RAG, optional Ollama keep_alive=0, journal-backed service pause & restore,
+     protected bloatware audit, and post-game laptop health review).
 
 3. Why 2000-2026 Games Fail With Missing DLL / 0xC000007B Errors:
    - Missing VC++ (2005-2022 x86/x64), DirectX June 2010, OpenAL, PhysX, or XNA,
@@ -37,20 +36,18 @@ Idea by: razzprime23 | Built with: Antigravity | Mod-Style Console Toolkit
      charge limits. Gaming mode frees RAM/VRAM via journal-backed Tier-1 pause
      (never touching RpcSs/GamingServices/WinDefend/WebView2) and restores after.
 
-6. Audit Fixes Applied in v1.1.0:
-   - Added missing setup_wizard.py so option [15] runs cleanly out of the box
-     (with --dry-run safety check and VRAM-safe Ollama model recommendation).
-   - Removed deprecated Tkinter gui.py, scripts/build_exe.ps1, and EXE artifacts.
-   - Aligned cli.py banner & argparse version strings dynamically to __version__
-     ("Gaming Control Panel v1.1.0").
-   - Verified 23/23 unit tests, PowerShell AST (0 errors), live Audit mode, and
-     every JSON field consumed by GamingControlPanel.ps1.
+6. v1.1.1 Cleanup & Maintenance Fixes:
+   - Consolidated into one clean public repo (tests/ + Windows CI included).
+   - Removed all leftover frozen-bundle path code from control_panel/paths.py
+     and updated security_guard.py / SECURITY.md / README.md to reflect the
+     single transparent .bat-only public toolkit.
+   - Added automated CI guard blocking accidental binary artifacts & PowerShell
+     AST errors on every push (Python 3.11 / 3.12 / 3.13).
 
 7. Privacy & Security:
    - Zero telemetry; zero accounts; zero personal data bundled.
    - Strict URL allowlist: loopback (optional Ollama / user-configured MCP) and
      opt-in https://www.pcgamingwiki.com (game title only).
-   - Local Windows DPAPI encrypted permissions vault under
-     %LOCALAPPDATA%\GamingControlPanel\ (all mutating options default OFF).
-   - Optional loose third-party .dll downloads are never performed.
+   - Local Windows DPAPI encrypted permissions vault under .tmp\ (all mutating
+     options default OFF). Loose third-party .dll downloads are never performed.
 ================================================================================
