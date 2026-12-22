@@ -1,0 +1,34 @@
+================================================================================
+GAMING CONTROL PANEL (v1.0.0) - ROOT CAUSES, ARCHITECTURE & PROTECTIONS
+================================================================================
+Idea by: razzprime23 | Built with: Antigravity | Standalone Windows Desktop App
+
+1. Unification (2-in-1 Safe Workflow):
+   - Combines Universal Game Graphic Optimizer (35 engines, PE32/PE32+ import
+     table DLL inspector, 22 official 2000-2026 redistributables, 10 distributors)
+     + Smart Game Optimizer (EDID 0xFD VRR, Dual-Mode Gaming/Work/Battery/Record,
+     opt-in NVIDIA App MCP / AMD Adrenalin / Intel Graphics, SQLite FTS5 RAG,
+     optional Ollama phi4-mini with keep_alive=0, journal-backed service pause &
+     restore, protected bloatware audit, and post-game laptop health review).
+
+2. Why 2000-2026 Games Fail With Missing DLL / 0xC000007B Errors:
+   - Missing VC++ (2005-2022 x86/x64), DirectX June 2010, OpenAL, PhysX, or XNA,
+     or a 32-bit/64-bit DLL bitness mismatch. pe_deps.py inspects real PE import
+     tables; runtime_doctor.py maps ONLY to official winget vendor packages.
+
+3. Why Black Screens, Tearing, Stuttering, Pulldown & Crashes Happen:
+   - Type A (HDR/SDR or MPO), Type B (DX12 volumetric fog NaN), Type C (launch
+     GPU/overlay hang); 144/60 = 2.4 uneven pulldown vs 60/120 Hz or 72 FPS or
+     VRR; VRAM spill & always-on local AI; stacked overlays & Nahimic hooks;
+     UE3 PhysX NULL actor & 32-bit PoolSize=4096; mechanical HDD seeks.
+
+4. Why Dual-Mode & Reversible Service Pause Protect Laptop Longevity:
+   - Work/Battery mode keeps fans silent, battery cool, and reminds about 80%
+     charge limits. Gaming mode frees RAM/VRAM via journal-backed Tier-1 pause
+     (never touching RpcSs/GamingServices/WinDefend/WebView2) and restores after.
+
+5. Hardening & Privacy:
+   - Private source repo + public EXE-only release repo; zero telemetry; DPAPI
+     user-bound encryption helper; SHA-256 integrity manifest check; strict
+     loopback + opt-in PCGamingWiki URL allowlist; zero personal data bundled.
+================================================================================
