@@ -1,0 +1,24 @@
+{
+  "game": "Sleeping Dogs: Definitive Edition",
+  "aliases": ["sleeping dogs", "sdhdship", "sdde"],
+  "steam_app_id": "307690",
+  "engine": "UFG Engine (SDDE)",
+  "config_file": "DisplaySettings.xml",
+  "binary_arch": "Win64 (DX11)",
+  "settings_schema": {
+    "Windowed": { "type": "bool" },
+    "VSync": { "type": "bool" },
+    "AAQuality": { "type": "int", "min": 0, "max": 2 },
+    "ShadowRes": { "type": "int", "min": 0, "max": 2 },
+    "ShadowFilter": { "type": "int", "min": 0, "max": 2 },
+    "SSAO": { "type": "int", "min": 0, "max": 2 },
+    "WorldDensity": { "type": "int", "min": 0, "max": 2 },
+    "MotionBlur": { "type": "int", "min": 0, "max": 1 }
+  },
+  "mandatory_safety_rules": [
+    "Keep AAQuality conservative (Normal/High, avoid Extreme SSAA on <=6 GB laptop GPUs — SSAA multiplies fill-rate heavily).",
+    "Keep ONE external frame cap (60 FPS on 60/120 Hz or 72 FPS on fixed 144 Hz, or VRR) with in-game V-Sync OFF + driver V-Sync ON.",
+    "If modding with .asi plugins, preserve the full Ultimate ASI Loader dinput8.dll so co-installed plugins load cleanly.",
+    "Wwise radio_car buses mute on foot; do not treat silent on-foot car radio as an audio driver crash."
+  ]
+}

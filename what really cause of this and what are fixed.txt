@@ -1,9 +1,19 @@
 ================================================================================
-GAMING CONTROL PANEL (v1.0.0) - ROOT CAUSES, ARCHITECTURE & PROTECTIONS
+GAMING CONTROL PANEL (v1.1.0) - ROOT CAUSES, ARCHITECTURE & PROTECTIONS
 ================================================================================
-Idea by: razzprime23 | Built with: Antigravity | Standalone Windows Desktop App
+Idea by: razzprime23 | Built with: Antigravity | Mod-Style Console Toolkit
 
-1. Unification (2-in-1 Safe Workflow):
+1. Why v1.1.0 Replaced the Tkinter GUI & .EXE With a .BAT + PowerShell Toolkit:
+   - PyInstaller .EXE bundles weigh ~12.5 MB and frequently trigger Windows
+     SmartScreen or heuristic AV false positives because they are unsigned.
+   - Cluttered multi-tab GUI panels hide what commands actually run and feel
+     heavier than a clean mod toolkit.
+   - Plain-text .bat + PowerShell 5.1 + Python 3.10+ stdlib scripts weigh under
+     250 KB, launch instantaneously from '1-Click Gaming Control Panel.bat',
+     print crisp [OK]/[INFO]/[WARN]/[FIX]/[TIP] replies, include [P] for a
+     direct PowerShell/CMD shell, and are 100% auditable by any user.
+
+2. Unification (2-in-1 Safe Workflow):
    - Combines Universal Game Graphic Optimizer (35 engines, PE32/PE32+ import
      table DLL inspector, 22 official 2000-2026 redistributables, 10 distributors)
      + Smart Game Optimizer (EDID 0xFD VRR, Dual-Mode Gaming/Work/Battery/Record,
@@ -11,24 +21,36 @@ Idea by: razzprime23 | Built with: Antigravity | Standalone Windows Desktop App
      optional Ollama phi4-mini with keep_alive=0, journal-backed service pause &
      restore, protected bloatware audit, and post-game laptop health review).
 
-2. Why 2000-2026 Games Fail With Missing DLL / 0xC000007B Errors:
+3. Why 2000-2026 Games Fail With Missing DLL / 0xC000007B Errors:
    - Missing VC++ (2005-2022 x86/x64), DirectX June 2010, OpenAL, PhysX, or XNA,
      or a 32-bit/64-bit DLL bitness mismatch. pe_deps.py inspects real PE import
      tables; runtime_doctor.py maps ONLY to official winget vendor packages.
 
-3. Why Black Screens, Tearing, Stuttering, Pulldown & Crashes Happen:
+4. Why Black Screens, Tearing, Stuttering, Pulldown & Crashes Happen:
    - Type A (HDR/SDR or MPO), Type B (DX12 volumetric fog NaN), Type C (launch
      GPU/overlay hang); 144/60 = 2.4 uneven pulldown vs 60/120 Hz or 72 FPS or
      VRR; VRAM spill & always-on local AI; stacked overlays & Nahimic hooks;
      UE3 PhysX NULL actor & 32-bit PoolSize=4096; mechanical HDD seeks.
 
-4. Why Dual-Mode & Reversible Service Pause Protect Laptop Longevity:
+5. Why Dual-Mode & Reversible Service Pause Protect Laptop Longevity:
    - Work/Battery mode keeps fans silent, battery cool, and reminds about 80%
      charge limits. Gaming mode frees RAM/VRAM via journal-backed Tier-1 pause
      (never touching RpcSs/GamingServices/WinDefend/WebView2) and restores after.
 
-5. Hardening & Privacy:
-   - Private source repo + public EXE-only release repo; zero telemetry; DPAPI
-     user-bound encryption helper; SHA-256 integrity manifest check; strict
-     loopback + opt-in PCGamingWiki URL allowlist; zero personal data bundled.
+6. Audit Fixes Applied in v1.1.0:
+   - Added missing setup_wizard.py so option [15] runs cleanly out of the box
+     (with --dry-run safety check and VRAM-safe Ollama model recommendation).
+   - Removed deprecated Tkinter gui.py, scripts/build_exe.ps1, and EXE artifacts.
+   - Aligned cli.py banner & argparse version strings dynamically to __version__
+     ("Gaming Control Panel v1.1.0").
+   - Verified 23/23 unit tests, PowerShell AST (0 errors), live Audit mode, and
+     every JSON field consumed by GamingControlPanel.ps1.
+
+7. Privacy & Security:
+   - Zero telemetry; zero accounts; zero personal data bundled.
+   - Strict URL allowlist: loopback (optional Ollama / user-configured MCP) and
+     opt-in https://www.pcgamingwiki.com (game title only).
+   - Local Windows DPAPI encrypted permissions vault under
+     %LOCALAPPDATA%\GamingControlPanel\ (all mutating options default OFF).
+   - Optional loose third-party .dll downloads are never performed.
 ================================================================================

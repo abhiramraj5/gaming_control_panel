@@ -1,0 +1,19 @@
+{
+  "game": "DEATH STRANDING DIRECTOR'S CUT",
+  "aliases": ["death stranding", "dsdc"],
+  "steam_app_id": "1850570",
+  "engine": "Decima",
+  "config_file": "settings.cfg",
+  "binary_arch": "Win64 (DX12)",
+  "settings_schema": {
+    "MaxFPS": { "type": "int", "min": 30, "max": 240 },
+    "VSync": { "type": "bool" },
+    "MotionBlur": { "type": "bool" },
+    "HDR": { "type": "bool" }
+  },
+  "mandatory_safety_rules": [
+    "Match in-game HDR strictly to Windows HDR state (OFF on SDR laptop panels).",
+    "On 8 GB system RAM or <=6 GB VRAM laptops, lower 'Memory for Streaming' from High to Medium/Default to prevent DX12 paging hitches.",
+    "Use DLSS Quality (RTX), FSR Quality (AMD/GTX), or XeSS Quality (Intel Arc) for cool locked 60 FPS."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "settings": [
+    {"id": "anisotropic_filtering", "label": "Anisotropic Filtering (AF)", "bucket": "Keep High", "visual_impact": "High", "gpu_cost": "Near-Zero", "vram_cost": "Negligible", "rule": "Keep at 16x on virtually all GPUs for crisp floors and roads at oblique angles."},
+    {"id": "textures", "label": "Texture Quality", "bucket": "Keep High (VRAM Limit)", "visual_impact": "Very High", "gpu_cost": "Low", "vram_cost": "Extreme", "rule": "Highest setting that keeps ~1.0-1.5 GB VRAM headroom free to prevent paging stutter."},
+    {"id": "lod_mesh", "label": "Model / Mesh / LOD Detail", "bucket": "Keep High", "visual_impact": "High", "gpu_cost": "Low-Medium", "vram_cost": "Low-Medium", "rule": "High prevents distracting geometry pop-in; Medium on iGPU/4 GB."},
+    {"id": "ambient_occlusion", "label": "Ambient Occlusion (SSAO / HBAO)", "bucket": "Keep On", "visual_impact": "High", "gpu_cost": "Moderate", "vram_cost": "Low", "rule": "Medium/SSAO keeps objects grounded with depth; only disable on weakest iGPUs."},
+    {"id": "shadows", "label": "Shadow Quality / Resolution", "bucket": "Smart Sweet Spot", "visual_impact": "Moderate", "gpu_cost": "High", "vram_cost": "Moderate", "rule": "Drop Ultra -> High or Medium for big FPS & heat savings with minor visual loss."},
+    {"id": "volumetrics", "label": "Volumetric Fog / Clouds", "bucket": "Smart Sweet Spot", "visual_impact": "Moderate-High", "gpu_cost": "Very High", "vram_cost": "Moderate", "rule": "Medium/High gives cinematic mood at much lower GPU load than Ultra."},
+    {"id": "ssr", "label": "Screen-Space Reflections (SSR)", "bucket": "Smart Sweet Spot", "visual_impact": "Moderate-High", "gpu_cost": "Moderate-High", "vram_cost": "Low-Moderate", "rule": "Low-Medium on 4-6 GB GPUs; Medium-High on 8 GB+."},
+    {"id": "upscaling", "label": "Upscaling (DLSS / FSR / XeSS / TSR)", "bucket": "Smart Sweet Spot", "visual_impact": "Neutral-Positive", "gpu_cost": "Negative (Boost)", "vram_cost": "Low", "rule": "Use Quality at 1080p-1440p (Balanced on 4 GB/handheld) for cooler, steadier frame pacing."},
+    {"id": "ray_tracing", "label": "Ray Tracing (GI / Reflections / Shadows)", "bucket": "Heavy Luxury", "visual_impact": "High", "gpu_cost": "Extreme", "vram_cost": "Very High", "rule": "OFF on <= 6 GB VRAM. On 12 GB+, test selective RT only with Quality upscaling inside VRR."},
+    {"id": "film_grain", "label": "Film Grain", "bucket": "Usually OFF", "visual_impact": "Personal", "gpu_cost": "Tiny", "vram_cost": "Tiny", "rule": "OFF for clean image clarity and less upscaler shimmer."},
+    {"id": "motion_blur", "label": "Motion Blur", "bucket": "Usually OFF", "visual_impact": "Personal", "gpu_cost": "Low", "vram_cost": "Low", "rule": "OFF for sharper, clearer camera motion and lower perceived ghosting."},
+    {"id": "chromatic_aberration", "label": "Chromatic Aberration / Vignette", "bucket": "Usually OFF", "visual_impact": "Personal", "gpu_cost": "Tiny", "vram_cost": "Tiny", "rule": "OFF for crisp edges and natural color."},
+    {"id": "depth_of_field", "label": "Depth of Field (Gameplay)", "bucket": "Usually OFF", "visual_impact": "Personal", "gpu_cost": "Low", "vram_cost": "Low", "rule": "OFF during gameplay for sharper distance visibility."},
+    {"id": "ingame_vsync", "label": "In-Game V-Sync", "bucket": "Golden Pacing Rule", "visual_impact": "Smoothness", "gpu_cost": "Latency Risk", "vram_cost": "None", "rule": "OFF in-game; pair with Driver V-Sync ON + ONE exact frame cap."}
+  ]
+}

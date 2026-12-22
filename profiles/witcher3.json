@@ -1,0 +1,20 @@
+{
+  "game": "The Witcher 3: Wild Hunt",
+  "aliases": ["witcher 3", "witcher3", "tw3"],
+  "steam_app_id": "292030",
+  "engine": "REDengine",
+  "config_file": "dx12user.settings",
+  "binary_arch": "Win64 (DX11 / DX12 Next-Gen)",
+  "settings_schema": {
+    "VSync": { "type": "bool" },
+    "LimitFPS": { "type": "int", "min": 30, "max": 240 },
+    "HairWorksLevel": { "type": "int", "min": 0, "max": 2 },
+    "MotionBlur": { "type": "bool" },
+    "Bloom": { "type": "bool" }
+  },
+  "mandatory_safety_rules": [
+    "On <=6 GB VRAM laptops, keep Ray Tracing OFF and NVIDIA HairWorks OFF (major FPS and thermal drain).",
+    "Compare DX11 vs DX12: older/lower-VRAM GPUs often get steadier 1% lows in DX11; RTX GPUs can use DX12 + DLSS Quality (no RT).",
+    "If using Nexus script/content mods, back up mods/ and user.settings before changing DX11/DX12 renderers."
+  ]
+}

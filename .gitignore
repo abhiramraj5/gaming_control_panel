@@ -1,3 +1,13 @@
+.tmp/
+__pycache__/
+backups/
+build/
+dist/
+*.spec
+*.pyc
+*.log
+*.bak
+*.sgo.tmp
 *.exe
 *.zip
-.tmp/
+integrity_manifest.json

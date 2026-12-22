@@ -1,0 +1,20 @@
+{
+  "game": "Batman: Arkham Knight",
+  "aliases": ["arkham knight", "batmanak"],
+  "steam_app_id": "208650",
+  "engine": "Unreal Engine 3 (Rocksteady)",
+  "config_file": "BmSystemSettings.ini",
+  "binary_arch": "Win64 (DX11)",
+  "engine_ini_schema": {
+    "MaxFPS": { "type": "int", "min": 30, "max": 120 },
+    "MotionBlur": { "type": "bool" },
+    "UseVsync": { "type": "bool" },
+    "bAllowLightShafts": { "type": "bool" },
+    "MaxAnisotropy": { "type": "int", "min": 1, "max": 16 }
+  },
+  "mandatory_safety_rules": [
+    "Keep NVIDIA GameWorks Interactive Smoke/Fog and Paper Debris OFF on <=6 GB VRAM laptops (heavy GPU frame-time spikes).",
+    "Cap at 60 FPS (or 72/90 FPS under verified VRR) — avoid uncapped high-speed Batmobile traversal stutter.",
+    "Check BmGame/Logs/UE3AutoReportDump*.txt for missing/misaligned DLC .tfc I/O failures (e.g., verify Steam files if DLC skin packs crash loading)."
+  ]
+}

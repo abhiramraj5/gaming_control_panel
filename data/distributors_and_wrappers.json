@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-22",
+  "distributors": [
+    {"id": "Steam", "path_tokens": ["steamapps\\common", "steamapps/common"], "file_tokens": ["steam_api.dll", "steam_api64.dll", "steam_appid.txt"], "note": "Keep single original Steam Desktop shortcut. Use 'Verify integrity of game files' before chasing DLL errors."},
+    {"id": "GOG", "path_tokens": ["gog games", "gog galaxy\\games"], "file_tokens": ["goggame-", "galaxy.dll", "galaxy64.dll"], "note": "DRM-free builds are often pre-patched for Windows 10/11 (classic 2000-2010 games frequently include built-in wrappers)."},
+    {"id": "Epic", "path_tokens": ["epic games"], "file_tokens": [".egstore", "eossdk-win64-shipping.dll"], "note": "Use Epic Launcher 'Verify' if any DLL is missing; check Epic overlay stacking."},
+    {"id": "EA_App", "path_tokens": ["ea games", "origin games"], "file_tokens": ["__installer", "origin.games", "eaapp"], "note": "Run Repair in EA App if VC++/DirectX files fail."},
+    {"id": "Ubisoft_Connect", "path_tokens": ["ubisoft game launcher\\games"], "file_tokens": ["uplay_r1_loader", "upc_r2_loader", "uplay_install.state"], "note": "Watch Ubisoft overlay stacking alongside NVIDIA/Steam/Discord overlays."},
+    {"id": "Xbox_MicrosoftStore", "path_tokens": ["xboxgames", "windowsapps"], "file_tokens": ["microsoftgame.config", "appxmanifest.xml"], "note": "Protected UWP/GDK container: config files may live in SystemAppData/wgs; stick to in-game menu & GPU driver settings."},
+    {"id": "BattleNet", "path_tokens": ["battle.net"], "file_tokens": [".build.info", "battlenet"], "note": "Many titles use anti-cheat; read-only graphics/driver guidance only."},
+    {"id": "Rockstar", "path_tokens": ["rockstar games"], "file_tokens": ["rgl", "socialclub.dll"], "note": "Graphics settings commonly live in Documents\\Rockstar Games\\<Game>\\settings.xml."},
+    {"id": "Itch", "path_tokens": ["itch\\apps", "itch.io"], "file_tokens": [".itch"], "note": "Indie builds vary widely (Unity/Godot/Unreal); check engine signature."},
+    {"id": "Legacy_Disc_Or_Standalone", "path_tokens": [], "file_tokens": ["secdrv.sys", "drm", "securom"], "note": "Physical 2000-2012 discs may use SafeDisc/SecuROM (blocked on Win10/11). Prefer DRM-free digital versions or official patches."}
+  ],
+  "existing_wrapper_signatures": [
+    {"id": "dgVoodoo2", "tokens": ["dgvoodoo.conf", "dgvoodoocpl.exe"]},
+    {"id": "DXVK", "tokens": ["dxvk.conf", "d3d11.dxvk-cache", "d3d9.dxvk-cache"]},
+    {"id": "ReShade", "tokens": ["reshade.ini", "reshade-shaders", "reshade.log"]},
+    {"id": "SpecialK", "tokens": ["specialk.ini", "specialk64.dll", "specialk32.dll"]},
+    {"id": "OptiScaler", "tokens": ["optiscaler.ini", "nvngx.ini"]},
+    {"id": "GFWL_Wrapper", "tokens": ["xlive.dll", "xlive.ini"]},
+    {"id": "ASI_Loader", "tokens": ["dinput8.dll", "binkw32hooked.dll", "winmm.dll"]}
+  ]
+}

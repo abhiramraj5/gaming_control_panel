@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-22",
+  "security_rule": "NEVER download loose .dll files from third-party DLL websites. Install ONLY verified official vendor redistributables via winget, Windows optional features, or GPU drivers.",
+  "runtimes": [
+    {
+      "id": "vc2015_2022_x64",
+      "label": "Microsoft Visual C++ v14 / 2015-2022 Redistributable (x64)",
+      "era": "2015-2026",
+      "arch": "x64",
+      "dlls": ["vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll"],
+      "check_dir": "System32",
+      "winget_id": "Microsoft.VCRedist.2015+.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2015_2022_x86",
+      "label": "Microsoft Visual C++ v14 / 2015-2022 Redistributable (x86)",
+      "era": "2015-2026",
+      "arch": "x86",
+      "dlls": ["vcruntime140.dll", "msvcp140.dll"],
+      "check_dir": "SysWOW64",
+      "winget_id": "Microsoft.VCRedist.2015+.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2013_x64",
+      "label": "Microsoft Visual C++ 2013 Redistributable (x64)",
+      "era": "2013-2019",
+      "arch": "x64",
+      "dlls": ["msvcr120.dll", "msvcp120.dll"],
+      "check_dir": "System32",
+      "winget_id": "Microsoft.VCRedist.2013.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2013_x86",
+      "label": "Microsoft Visual C++ 2013 Redistributable (x86)",
+      "era": "2013-2019",
+      "arch": "x86",
+      "dlls": ["msvcr120.dll", "msvcp120.dll"],
+      "check_dir": "SysWOW64",
+      "winget_id": "Microsoft.VCRedist.2013.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2012_x64",
+      "label": "Microsoft Visual C++ 2012 Redistributable (x64)",
+      "era": "2012-2016",
+      "arch": "x64",
+      "dlls": ["msvcr110.dll", "msvcp110.dll"],
+      "check_dir": "System32",
+      "winget_id": "Microsoft.VCRedist.2012.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2010_x64",
+      "label": "Microsoft Visual C++ 2010 Redistributable (x64)",
+      "era": "2010-2015",
+      "arch": "x64",
+      "dlls": ["msvcr100.dll", "msvcp100.dll"],
+      "check_dir": "System32",
+      "winget_id": "Microsoft.VCRedist.2010.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2008_x64",
+      "label": "Microsoft Visual C++ 2008 Redistributable (x64)",
+      "era": "2008-2013",
+      "arch": "x64",
+      "dlls": ["msvcr90.dll", "msvcp90.dll"],
+      "check_dir": "System32",
+      "check_reg_keyword": "Visual C++ 2008",
+      "winget_id": "Microsoft.VCRedist.2008.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "vc2005_x86",
+      "label": "Microsoft Visual C++ 2005 Redistributable (x86)",
+      "era": "2005-2010",
+      "arch": "x86",
+      "dlls": ["msvcr80.dll", "msvcp80.dll"],
+      "check_dir": "SysWOW64",
+      "check_reg_keyword": "Visual C++ 2005",
+      "winget_id": "Microsoft.VCRedist.2005.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+    },
+    {
+      "id": "directx_legacy_june2010",
+      "label": "DirectX End-User Runtime (June 2010 — DX9/10/11 legacy DLLs)",
+      "era": "2000-2016",
+      "arch": "x86+x64",
+      "dlls": ["d3dx9_43.dll", "d3dx10_43.dll", "d3dx11_43.dll", "xinput1_3.dll", "xaudio2_7.dll", "d3dcompiler_43.dll"],
+      "check_dir": "System32",
+      "winget_id": "Microsoft.DirectX",
+      "official_url": "https://www.microsoft.com/en-us/download/details.aspx?id=35"
+    },
+    {
+      "id": "xna_40",
+      "label": "Microsoft XNA Framework 4.0 Refresh",
+      "era": "2008-2016",
+      "arch": "x86",
+      "dlls": [],
+      "check_reg_keyword": "XNA Framework",
+      "winget_id": "Microsoft.XNARedist",
+      "official_url": "https://www.microsoft.com/en-us/download/details.aspx?id=20914"
+    },
+    {
+      "id": "openal_11",
+      "label": "OpenAL 1.1 Audio Runtime",
+      "era": "2000-2015",
+      "arch": "x86+x64",
+      "dlls": ["OpenAL32.dll"],
+      "check_dir": "SysWOW64",
+      "winget_id": "CreativeTechnology.OpenAL",
+      "official_url": "https://www.openal.org/downloads/"
+    },
+    {
+      "id": "nvidia_physx",
+      "label": "NVIDIA PhysX System Software",
+      "era": "2006-2016",
+      "arch": "x86+x64",
+      "dlls": ["PhysXLoader.dll", "PhysX3_x64.dll"],
+      "check_reg_keyword": "PhysX",
+      "winget_id": "Nvidia.PhysX",
+      "official_url": "https://www.nvidia.com/en-us/drivers/physx/"
+    },
+    {
+      "id": "vulkan_runtime",
+      "label": "Vulkan Loader Runtime (vulkan-1.dll — bundled with GPU drivers)",
+      "era": "2016-2026",
+      "arch": "x64",
+      "dlls": ["vulkan-1.dll"],
+      "check_dir": "System32",
+      "winget_id": "",
+      "official_url": "https://vulkan.lunarg.com/sdk/home",
+      "manual_note": "Update your NVIDIA / AMD / Intel GPU driver cleanly (bundles Vulkan Runtime automatically)."
+    },
+    {
+      "id": "dx12_runtime",
+      "label": "DirectX 12 Core Runtime (d3d12.dll — Windows 10/11 built-in)",
+      "era": "2015-2026",
+      "arch": "x64",
+      "dlls": ["d3d12.dll"],
+      "check_dir": "System32",
+      "winget_id": "",
+      "official_url": "https://devblogs.microsoft.com/directx/",
+      "manual_note": "Updated via Windows Update and latest GPU driver."
+    }
+  ],
+  "game_era_guidance": [
+    {"era": "2000-2005", "notes": "Often need DirectX June 2010, Windows DirectPlay feature (dism /online /enable-feature /featurename:DirectPlay /All), and 32-bit compatibility checks."},
+    {"era": "2006-2012", "notes": "Commonly rely on VC++ 2005-2012, DirectX June 2010, OpenAL, PhysX Legacy, XNA 4.0, and 32-bit ~3.5 GB VAS limits (keep UE3 PoolSize <= 2048 MB)."},
+    {"era": "2013-2019", "notes": "Mostly Win64 DX11/DX12 requiring VC++ 2013 & 2015-2022 plus modern GPU drivers."},
+    {"era": "2020-2026", "notes": "DX12 Ultimate / Vulkan / DirectStorage titles requiring SSD, updated GPU drivers, shader warm-up patience, and VRAM-safe upscaling."}
+  ]
+}

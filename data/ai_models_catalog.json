@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-21",
+  "note": "Verified 2025-2026 small open-weights offline AI models suitable for pre-launch log parsing, PCGW extraction, and plain-English explanation. ALWAYS unload local LLMs BEFORE launching the game (0 MB RAM / 0% GPU while playing!).",
+  "models": [
+    {
+      "id": "deterministic",
+      "name": "ASO Deterministic Rule Engine (No LLM)",
+      "params_b": 0.0,
+      "quant": "none",
+      "gguf_size_gb": 0.0,
+      "min_ram_gb": 2.0,
+      "license": "MIT",
+      "multimodal": false,
+      "structured_json": "100% Native Guaranteed",
+      "best_for": "Low-RAM laptops, handheld APUs, zero-download instant startup, guaranteed zero hallucination."
+    },
+    {
+      "id": "gemma3-1b",
+      "name": "Gemma 3 1B Instruct",
+      "params_b": 1.0,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 0.75,
+      "min_ram_gb": 6.0,
+      "license": "Gemma Terms of Use",
+      "multimodal": false,
+      "structured_json": "GBNF / JSON Schema via llama.cpp or Ollama",
+      "best_for": "Ultra-light plain-English summaries on tight 6-8 GB RAM systems."
+    },
+    {
+      "id": "llama32-1b",
+      "name": "Llama 3.2 1B Instruct",
+      "params_b": 1.23,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 1.32,
+      "min_ram_gb": 6.0,
+      "license": "Llama 3.2 Community License",
+      "multimodal": false,
+      "structured_json": "GBNF / JSON Schema via llama.cpp or Ollama",
+      "best_for": "Fast CPU-only edge summarization (128K context)."
+    },
+    {
+      "id": "qwen3-1.7b",
+      "name": "Qwen3 1.7B",
+      "params_b": 1.7,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 1.15,
+      "min_ram_gb": 8.0,
+      "license": "Apache 2.0",
+      "multimodal": false,
+      "structured_json": "GBNF / JSON Schema via llama.cpp or Ollama",
+      "best_for": "Best permissive Apache 2.0 lightweight model for 8 GB laptops (multilingual, dual thinking/non-thinking)."
+    },
+    {
+      "id": "llama32-3b",
+      "name": "Llama 3.2 3B Instruct",
+      "params_b": 3.21,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 2.02,
+      "min_ram_gb": 10.0,
+      "license": "Llama 3.2 Community License",
+      "multimodal": false,
+      "structured_json": "GBNF / JSON Schema via llama.cpp or Ollama",
+      "best_for": "Balanced speed and instruction following on 10-16 GB laptops."
+    },
+    {
+      "id": "phi4-mini-3.8b",
+      "name": "Microsoft Phi-4-mini Instruct",
+      "params_b": 3.8,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 2.49,
+      "min_ram_gb": 12.0,
+      "license": "MIT",
+      "multimodal": false,
+      "structured_json": "Strong native tool-calling + GBNF/JSON Schema (131K context)",
+      "best_for": "TOP RECOMMENDATION for structured JSON log analysis and logic on 12-16 GB+ laptops & desktops (MIT license!)."
+    },
+    {
+      "id": "qwen3-4b",
+      "name": "Qwen3 4B",
+      "params_b": 4.0,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 2.50,
+      "min_ram_gb": 12.0,
+      "license": "Apache 2.0",
+      "multimodal": false,
+      "structured_json": "Strongest syntax/tool formatting in 4B class + GBNF/JSON Schema",
+      "best_for": "TOP ALTERNATIVE for multilingual players (incl. Telugu/English explanations) and tough crash-log reasoning."
+    },
+    {
+      "id": "gemma3-4b",
+      "name": "Gemma 3 4B Instruct",
+      "params_b": 4.0,
+      "quant": "Q4_K_M",
+      "gguf_size_gb": 2.49,
+      "min_ram_gb": 12.0,
+      "license": "Gemma Terms of Use",
+      "multimodal": true,
+      "structured_json": "GBNF / JSON Schema via llama.cpp or Ollama",
+      "best_for": "Only sub-5B model here with vision input (future use: reading black-screen or settings-menu screenshots!)."
+    }
+  ],
+  "comparison_existing_optimizers": [
+    {
+      "name": "NVIDIA App (OPS)",
+      "approach": "Cloud telemetry database adjusting per-game config files",
+      "strengths": "Broad title coverage; simple Quality-vs-Performance slider",
+      "limits": "Cloud-dependent; favors showcase visuals over flat 1% lows; ignores Optimus VRR scanout, 144Hz pulldown judder, OEM audio injectors, and legacy crash bugs."
+    },
+    {
+      "name": "AMD HYPR-RX (Adrenalin)",
+      "approach": "Driver-level macro toggle (RSR/FSR + Anti-Lag + AFMF)",
+      "strengths": "Works without editing game configs; low friction",
+      "limits": "Lacks engine/mod/config/crash-log awareness; swap-chain frame gen lacks HUD protection; can conflict with native V-Sync."
+    },
+    {
+      "name": "ASO Hybrid (Deterministic Core + Offline KB + Optional AI)",
+      "approach": "Local read-only folder/PE scanner + hardware/VRR/OS brain + SQLite FTS5 KB + guardrail-checked optional AI + PresentMon v2 learner",
+      "strengths": "Works 100% offline, zero hallucinated keys, respects 32-bit/VRAM/RAM/battery/Optimus/144Hz math, explains plainly, unloads AI before game launch.",
+      "limits": "Needs curated engine adapters for proprietary config formats; optional LLM download (~1.1-2.5 GB) only for rich natural-language log chat."
+    }
+  ]
+}

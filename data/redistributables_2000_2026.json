@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-22",
+  "safety_notice": "ONLY official publisher installers and verified winget package IDs are listed. NEVER download loose DLL files from third-party DLL-download websites.",
+  "packages": {
+    "directx_june_2010": {
+      "name": "Microsoft DirectX End-User Runtime (June 2010)",
+      "winget_id": "Microsoft.DirectX",
+      "official_url": "https://www.microsoft.com/en-us/download/details.aspx?id=35",
+      "arch": "both",
+      "era": "2000-2014",
+      "dll_patterns": ["d3dx9_\\d+\\.dll", "d3dx10_\\d+\\.dll", "d3dx11_\\d+\\.dll", "d3dcompiler_4[0-3]\\.dll", "xinput1_3\\.dll", "x3daudio1_\\d+\\.dll", "xapofx1_\\d+\\.dll", "xactengine\\d+_\\d+\\.dll", "d3dcsx_\\d+\\.dll"],
+      "local_installer_hints": ["dxsetup.exe"],
+      "why": "Windows 10/11 does not include legacy DX9/10/11 helper DLLs (d3dx9_43.dll, xinput1_3.dll, x3daudio1_7.dll) by default."
+    },
+    "vc2005_x86": {
+      "name": "Microsoft Visual C++ 2005 Redistributable (x86)",
+      "winget_id": "Microsoft.VCRedist.2005.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x86",
+      "era": "2005-2012",
+      "winsxs_prefix": "x86_microsoft.vc80.crt",
+      "dll_patterns": ["msvcr80\\.dll", "msvcp80\\.dll", "msvcm80\\.dll"],
+      "local_installer_hints": ["vcredist_x86.exe"],
+      "why": "Required by 32-bit games compiled with Visual Studio 2005."
+    },
+    "vc2005_x64": {
+      "name": "Microsoft Visual C++ 2005 Redistributable (x64)",
+      "winget_id": "Microsoft.VCRedist.2005.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x64",
+      "era": "2005-2012",
+      "winsxs_prefix": "amd64_microsoft.vc80.crt",
+      "dll_patterns": ["msvcr80\\.dll", "msvcp80\\.dll", "msvcm80\\.dll"],
+      "local_installer_hints": ["vcredist_x64.exe"],
+      "why": "Required by 64-bit games compiled with Visual Studio 2005."
+    },
+    "vc2008_x86": {
+      "name": "Microsoft Visual C++ 2008 Redistributable (x86)",
+      "winget_id": "Microsoft.VCRedist.2008.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x86",
+      "era": "2007-2013",
+      "winsxs_prefix": "x86_microsoft.vc90.crt",
+      "dll_patterns": ["msvcr90\\.dll", "msvcp90\\.dll", "msvcm90\\.dll"],
+      "local_installer_hints": ["vcredist_x86.exe"],
+      "why": "Required by many 2007-2013 32-bit UE3/Source/Gamebryo games."
+    },
+    "vc2008_x64": {
+      "name": "Microsoft Visual C++ 2008 Redistributable (x64)",
+      "winget_id": "Microsoft.VCRedist.2008.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x64",
+      "era": "2007-2013",
+      "winsxs_prefix": "amd64_microsoft.vc90.crt",
+      "dll_patterns": ["msvcr90\\.dll", "msvcp90\\.dll", "msvcm90\\.dll"],
+      "local_installer_hints": ["vcredist_x64.exe"],
+      "why": "Required by 64-bit games compiled with Visual Studio 2008."
+    },
+    "vc2010_x86": {
+      "name": "Microsoft Visual C++ 2010 Redistributable (x86)",
+      "winget_id": "Microsoft.VCRedist.2010.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x86",
+      "era": "2010-2015",
+      "dll_patterns": ["msvcr100\\.dll", "msvcp100\\.dll", "vcomp100\\.dll"],
+      "local_installer_hints": ["vcredist_x86.exe"],
+      "why": "Commonly required by 2010-2015 32-bit PC titles."
+    },
+    "vc2010_x64": {
+      "name": "Microsoft Visual C++ 2010 Redistributable (x64)",
+      "winget_id": "Microsoft.VCRedist.2010.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x64",
+      "era": "2010-2015",
+      "dll_patterns": ["msvcr100\\.dll", "msvcp100\\.dll", "vcomp100\\.dll"],
+      "local_installer_hints": ["vcredist_x64.exe"],
+      "why": "Commonly required by 2010-2015 64-bit PC titles."
+    },
+    "vc2012_x86": {
+      "name": "Microsoft Visual C++ 2012 Redistributable (x86)",
+      "winget_id": "Microsoft.VCRedist.2012.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x86",
+      "era": "2012-2017",
+      "dll_patterns": ["msvcr110\\.dll", "msvcp110\\.dll", "vcomp110\\.dll"],
+      "local_installer_hints": ["vcredist_x86.exe"],
+      "why": "Required by 32-bit titles compiled with Visual Studio 2012."
+    },
+    "vc2012_x64": {
+      "name": "Microsoft Visual C++ 2012 Redistributable (x64)",
+      "winget_id": "Microsoft.VCRedist.2012.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x64",
+      "era": "2012-2017",
+      "dll_patterns": ["msvcr110\\.dll", "msvcp110\\.dll", "vcomp110\\.dll"],
+      "local_installer_hints": ["vcredist_x64.exe"],
+      "why": "Required by 64-bit titles compiled with Visual Studio 2012."
+    },
+    "vc2013_x86": {
+      "name": "Microsoft Visual C++ 2013 Redistributable (x86)",
+      "winget_id": "Microsoft.VCRedist.2013.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x86",
+      "era": "2013-2019",
+      "dll_patterns": ["msvcr120\\.dll", "msvcp120\\.dll", "vcomp120\\.dll"],
+      "local_installer_hints": ["vcredist_x86.exe"],
+      "why": "Required by 32-bit titles compiled with Visual Studio 2013."
+    },
+    "vc2013_x64": {
+      "name": "Microsoft Visual C++ 2013 Redistributable (x64)",
+      "winget_id": "Microsoft.VCRedist.2013.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x64",
+      "era": "2013-2019",
+      "dll_patterns": ["msvcr120\\.dll", "msvcp120\\.dll", "vcomp120\\.dll"],
+      "local_installer_hints": ["vcredist_x64.exe"],
+      "why": "Required by 64-bit titles compiled with Visual Studio 2013."
+    },
+    "vc2015_2022_x86": {
+      "name": "Microsoft Visual C++ 2015-2022 Redistributable (x86)",
+      "winget_id": "Microsoft.VCRedist.2015+.x86",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x86",
+      "era": "2015-2026",
+      "dll_patterns": ["vcruntime140\\.dll", "msvcp140\\.dll", "msvcp140_1\\.dll", "concrt140\\.dll", "vcomp140\\.dll"],
+      "local_installer_hints": ["vc_redist.x86.exe"],
+      "why": "Required by modern 32-bit games, launchers, and utilities."
+    },
+    "vc2015_2022_x64": {
+      "name": "Microsoft Visual C++ 2015-2022 Redistributable (x64)",
+      "winget_id": "Microsoft.VCRedist.2015+.x64",
+      "official_url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "arch": "x64",
+      "era": "2015-2026",
+      "dll_patterns": ["vcruntime140\\.dll", "vcruntime140_1\\.dll", "msvcp140\\.dll", "msvcp140_1\\.dll", "msvcp140_2\\.dll", "concrt140\\.dll", "vcomp140\\.dll"],
+      "local_installer_hints": ["vc_redist.x64.exe"],
+      "why": "Required by almost all 2015-2026 64-bit UE4/UE5/Unity/AAA PC games."
+    },
+    "nvidia_physx": {
+      "name": "NVIDIA PhysX System Software (incl. Legacy notes)",
+      "winget_id": "Nvidia.PhysX",
+      "official_url": "https://www.nvidia.com/en-us/drivers/physx/physx-9-13-0604-legacy-driver/",
+      "arch": "both",
+      "era": "2006-2018",
+      "dll_patterns": ["physxloader\\.dll", "physxcore\\.dll", "physxextensions\\.dll", "physx3_x64\\.dll", "physx3_x86\\.dll", "cudart32_\\d+\\.dll"],
+      "local_installer_hints": ["physx"],
+      "why": "Mid-2000s to mid-2010s titles fail at launch without PhysXLoader/PhysXCore. Older games may specifically need Legacy 9.13.0604."
+    },
+    "openal": {
+      "name": "OpenAL (Creative Technology Audio Runtime)",
+      "winget_id": "CreativeTechnology.OpenAL",
+      "official_url": "https://www.openal.org/downloads/",
+      "arch": "both",
+      "era": "2003-2018",
+      "dll_patterns": ["openal32\\.dll", "wrap_oal\\.dll"],
+      "local_installer_hints": ["oalinst.exe"],
+      "why": "Required by classic and indie 3D positional audio PC titles."
+    },
+    "xna_4": {
+      "name": "Microsoft XNA Framework Redistributable 4.0 Refresh",
+      "winget_id": null,
+      "official_url": "https://www.microsoft.com/en-us/download/details.aspx?id=20914",
+      "arch": "x86",
+      "era": "2008-2015",
+      "dll_patterns": ["microsoft\\.xna\\.framework", "xnafx"],
+      "local_installer_hints": ["xnafx"],
+      "why": "Needed by classic XNA/indie PC games."
+    },
+    "vulkan_runtime": {
+      "name": "Vulkan Runtime (via Official GPU Driver / LunarG)",
+      "winget_id": null,
+      "official_url": "https://vulkan.lunarg.com/sdk/home",
+      "arch": "both",
+      "era": "2016-2026",
+      "dll_patterns": ["vulkan-1\\.dll"],
+      "local_installer_hints": ["vulkanrt"],
+      "why": "Ships inside official NVIDIA, AMD, and Intel GPU drivers. Update your GPU driver first if vulkan-1.dll is missing."
+    },
+    "dotnet_8_desktop": {
+      "name": "Microsoft .NET 8 Desktop Runtime",
+      "winget_id": "Microsoft.DotNet.DesktopRuntime.8",
+      "official_url": "https://dotnet.microsoft.com/en-us/download/dotnet/8.0",
+      "arch": "x64",
+      "era": "2020-2026",
+      "dll_patterns": ["hostfxr\\.dll"],
+      "local_installer_hints": ["windowsdesktop-runtime"],
+      "why": "Used by modern C# game launchers and companion utilities."
+    },
+    "legacy_vc71_note": {
+      "name": "Visual C++ 2003 (MSVCR71/MSVCP71) — Game-Folder Local Check",
+      "winget_id": null,
+      "official_url": "https://www.pcgamingwiki.com/",
+      "arch": "x86",
+      "era": "2003-2007",
+      "dll_patterns": ["msvcr71\\.dll", "msvcp71\\.dll"],
+      "local_installer_hints": [],
+      "why": "Retired Microsoft CRT; legitimate Steam/GOG releases bundle it inside the game folder. Verify game files in your launcher rather than downloading from untrusted DLL sites."
+    },
+    "gfwl_note": {
+      "name": "Games for Windows LIVE (Defunct 2008-2012 Service)",
+      "winget_id": null,
+      "official_url": "https://www.pcgamingwiki.com/wiki/Games_for_Windows_-_LIVE",
+      "arch": "x86",
+      "era": "2008-2012",
+      "dll_patterns": ["xlive\\.dll"],
+      "local_installer_hints": ["gfwlivesetup"],
+      "why": "GFWL servers are retired; check PCGamingWiki for official Steamworks migration updates or community notes."
+    },
+    "directplay_win_feature": {
+      "name": "Windows Legacy Component: DirectPlay",
+      "winget_id": null,
+      "official_url": "https://learn.microsoft.com/",
+      "arch": "x86",
+      "era": "2000-2006",
+      "dll_patterns": ["dplayx\\.dll", "dpnet\\.dll"],
+      "local_installer_hints": [],
+      "why": "Enable via Control Panel -> Turn Windows features on or off -> Legacy Components -> DirectPlay."
+    },
+    "glide_ddraw_dx8_note": {
+      "name": "Legacy DirectDraw / DX8 / 3dfx Glide Translation Note",
+      "winget_id": null,
+      "official_url": "https://www.pcgamingwiki.com/wiki/DgVoodoo_2",
+      "arch": "x86",
+      "era": "2000-2005",
+      "dll_patterns": ["glide2x\\.dll", "glide3x\\.dll", "d3d8\\.dll", "ddraw\\.dll"],
+      "local_installer_hints": [],
+      "why": "Modern Windows 11 drivers emulate DX8/DDraw poorly. Only for single-player classics, PCGamingWiki recommends dgVoodoo2."
+    }
+  },
+  "common_error_codes": {
+    "0xC000007B": "STATUS_INVALID_IMAGE_FORMAT: Usually a 32-bit DLL sitting next to a 64-bit EXE (or vice versa), or mixed VC++ redist installs. Check pe_deps mismatch report and repair VC++ x86+x64.",
+    "0x887A0006": "DXGI_ERROR_DEVICE_HUNG: GPU took longer than Windows TdrDelay (default 2s). Check GPU clocks, VRAM headroom, overlays, and driver version.",
+    "0x887A0005": "DXGI_ERROR_DEVICE_REMOVED: Driver reset or GPU crash. Update GPU driver, lower VRAM/RT settings, keep laptop plugged into AC.",
+    "0xC0000005": "Access Violation: Memory fault caused by stacked overlays, 32-bit VAS exhaustion (PoolSize > 2048), unstable OC, or corrupted game files."
+  }
+}

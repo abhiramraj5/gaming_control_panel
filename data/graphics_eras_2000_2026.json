@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-22",
+  "eras": [
+    {
+      "id": "2000-2005",
+      "label": "Era 1 (2000-2005): Fixed-Function to Shader Model 1-3",
+      "year_min": 2000,
+      "year_max": 2005,
+      "apis": ["DirectDraw", "3dfx Glide", "DirectX 7", "DirectX 8", "DirectX 9.0-9.0c", "OpenGL 1.2-2.0"],
+      "shader_models": "Fixed-Function / SM 1.1 - 3.0",
+      "typical_issues": [
+        "DirectDraw/DX8 color corruption or alt-tab black screens on Windows 11",
+        "2 GB 32-bit memory ceiling (check LARGE_ADDRESS_AWARE flag)",
+        "Physics/speed bugs above 60 FPS (lock exact 60 FPS!)",
+        "Legacy SafeDisc/SecuROM disc DRM blocked on Win10/11 (secdrv.sys)",
+        "DirectPlay disabled by default in Windows 11 Optional Features"
+      ],
+      "graphics_guidance": "Lock exact 60 FPS (60 Hz 1:1 or 120 Hz 2:1), force 16x AF in GPU driver, keep Textures High (tiny VRAM footprint), watch aspect ratio. Optional single-player note: dgVoodoo2 translates Glide/DDraw/DX8 to DX11/12.",
+      "recommended_runtimes": ["directx_june_2010", "vc2005_x86", "vc2008_x86", "directplay_win_feature"]
+    },
+    {
+      "id": "2006-2012",
+      "label": "Era 2 (2006-2012): Unified Shaders, HD Era & Early DX11",
+      "year_min": 2006,
+      "year_max": 2012,
+      "apis": ["DirectX 9.0c", "DirectX 10/10.1", "DirectX 11", "OpenGL 3.0-4.2"],
+      "shader_models": "SM 3.0 - 5.0 (Tessellation, Compute Shaders)",
+      "typical_issues": [
+        "32-bit LAA ~3.2-3.5 GB VAS crash if texture PoolSize > 2048 MB or 4x/8x MSAA",
+        "Legacy Hardware PhysX crashes/missing PhysXLoader.dll",
+        "Defunct Games for Windows LIVE (xlive.dll) login/save issues",
+        "Early DX11 Tessellation and MSAA tank 1% lows on laptops",
+        "Missing D3DX9/10/11, XInput 1.3, OpenAL, XNA 4.0, VC++ 2005-2010"
+      ],
+      "graphics_guidance": "Prefer FXAA/SMAA over MSAA, keep Tessellation Low/Medium/Off on laptops, disable legacy HW PhysX if unstable, driver V-Sync ON + single cap (60 / 72 on fixed 144 Hz / VRR).",
+      "recommended_runtimes": ["directx_june_2010", "vc2005_x86", "vc2008_x86", "vc2010_x86", "vc2010_x64", "nvidia_physx", "openal"]
+    },
+    {
+      "id": "2013-2019",
+      "label": "Era 3 (2013-2019): 64-Bit Transition & Low-Level APIs",
+      "year_min": 2013,
+      "year_max": 2019,
+      "apis": ["DirectX 11", "DirectX 12", "Vulkan 1.0-1.1", "OpenGL 4.3-4.6"],
+      "shader_models": "SM 5.0 - 6.3",
+      "typical_issues": [
+        "Early DX12 modes sometimes stutter more than mature DX11 on mid-range GPUs",
+        "4-6 GB VRAM pool collapse/overflow at Ultra textures",
+        "Early TAA blur, film grain, chromatic aberration, and motion blur",
+        "Stacked overlays & OEM audio hooks causing UI crashes"
+      ],
+      "graphics_guidance": "Compare DX11 vs DX12 if both exist; leave ~1-1.5 GB free VRAM headroom; turn Film Grain/DoF/Motion Blur OFF; 16x AF; Borderless + single limiter.",
+      "recommended_runtimes": ["vc2012_x64", "vc2013_x64", "vc2015_2022_x64", "vc2015_2022_x86"]
+    },
+    {
+      "id": "2020-2026",
+      "label": "Era 4 (2020-2026): DX12 Ultimate, Ray/Path Tracing & AI Upscaling",
+      "year_min": 2020,
+      "year_max": 2026,
+      "apis": ["DirectX 12 Ultimate", "Vulkan 1.2-1.4 RT", "DirectStorage"],
+      "shader_models": "SM 6.5 - 6.8 (Mesh Shaders, DXR 1.1, VRS, Sampler Feedback)",
+      "typical_issues": [
+        "DX12 PSO shader compilation & world traversal stutter",
+        "VRAM exhaustion (Nanite/Lumen/RT can exceed 8-12 GB even at 1440p)",
+        "Hybrid Optimus blocking G-SYNC/VRR; HDR mismatch causing black/washed screens",
+        "Frame Generation misused below 50-60 base FPS or on fixed 60 Hz panels",
+        "Kernel anti-cheat locks game folders strictly read-only"
+      ],
+      "graphics_guidance": "Finish initial shader pre-compilation, keep 10 GB driver shader cache, run DLSS 4 / FSR 3.1-4 / XeSS 2 / TSR Quality, keep RT OFF on <= 6 GB VRAM, NVMe recommended for DirectStorage.",
+      "recommended_runtimes": ["vc2015_2022_x64", "vulkan_runtime"]
+    }
+  ]
+}

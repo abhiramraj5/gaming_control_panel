@@ -1,0 +1,249 @@
+{
+  "schema_version": "2.0.0",
+  "verified_date": "2026-12-22",
+  "non_game_folder_patterns": ["steamworks shared", "steam controller configs", "redist", "_commonredist", "directx"],
+  "ignored_exe_patterns": [
+    "unins", "crashreport", "crashhandler", "prereq", "vcredist", "dxsetup",
+    "dotnet", "setup", "helper", "updater", "cefprocess", "easyanticheat",
+    "beservice", "launcher", "patcher", "install", "webview", "browser", "tool"
+  ],
+  "graphics_api_dll_hints": {
+    "dx12": ["d3d12.dll", "d3d12core.dll", "directstorage.dll", "dstorage.dll", "nvngx_dlss.dll", "libxess.dll"],
+    "dx11": ["d3d11.dll", "d3dcompiler_47.dll", "d3dcompiler_43.dll", "dxgi.dll"],
+    "dx10": ["d3d10.dll", "d3d10_1.dll", "d3dx10_43.dll"],
+    "dx9": ["d3d9.dll", "d3dx9_43.dll", "d3dx9_42.dll"],
+    "dx8": ["d3d8.dll"],
+    "directdraw": ["ddraw.dll"],
+    "glide": ["glide2x.dll", "glide3x.dll"],
+    "opengl": ["opengl32.dll"],
+    "vulkan": ["vulkan-1.dll", "amd_fidelityfx_vk.dll"]
+  },
+  "anti_cheat_signatures": [
+    {"id": "EasyAntiCheat", "tokens": ["easyanticheat", "eac_launcher", "easyanticheat_eos.dll", "easyanticheat_x64.dll", "start_protected_game.exe"]},
+    {"id": "BattlEye", "tokens": ["battleye", "beservice", "beclient_x64.dll", "bedaisy"]},
+    {"id": "Vanguard", "tokens": ["vgk.sys", "vgc.exe", "riotvanguard"]},
+    {"id": "Ricochet", "tokens": ["randgrid.sys"]},
+    {"id": "ACE_AntiCheatExpert", "tokens": ["ace-base", "anti-cheatexpert", "sguard64.exe", "ace-service64"]},
+    {"id": "nProtect_GameGuard", "tokens": ["gameguard", "npggnt.des"]},
+    {"id": "XIGNCODE3", "tokens": ["xigncode", "x3.xem"]},
+    {"id": "NEAC_NetEase", "tokens": ["neacsafe", "neacprotect", "unisdk_anticheat"]}
+  ],
+  "engines": [
+    {
+      "id": "UE5", "label": "Unreal Engine 5", "config_format": "ini",
+      "dir_globs": ["Engine/Binaries", "Content/Paks"], "ext_hits": [".utoc", ".ucas"],
+      "exe_patterns": ["*-Win64-Shipping.exe"], "min_score": 4,
+      "config_hints": ["%LOCALAPPDATA%\\<Game>\\Saved\\Config\\Windows\\GameUserSettings.ini"],
+      "safe_strategy": "Borderless, bUseVSync=False + single driver cap, Scalability matched to GPU tier, TSR/DLSS/FSR Quality."
+    },
+    {
+      "id": "UE4", "label": "Unreal Engine 4", "config_format": "ini",
+      "dir_globs": ["Engine/Binaries", "Content/Paks"], "ext_hits": [".pak"],
+      "file_patterns": ["GlobalShaderCache-PCD3D_SM5.bin", "UE4PrereqSetup_x64.exe"],
+      "exe_patterns": ["*-Win64-Shipping.exe"], "min_score": 3,
+      "config_hints": ["%LOCALAPPDATA%\\<Game>\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini"],
+      "safe_strategy": "Borderless, bUseVSync=False + single driver cap, Scalability matched to GPU tier."
+    },
+    {
+      "id": "UE3", "label": "Unreal Engine 3", "config_format": "ini",
+      "dir_globs": ["CookedPCConsole", "BmGame", "Engine/Config"], "ext_hits": [".upk", ".tfc", ".xxx"],
+      "file_patterns": ["GlobalShaderCache-PC-D3D-SM5.bin", "GlobalShaderCache-PC-D3D-SM3.bin"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\*\\Config\\*Engine.ini"],
+      "safe_strategy": "UseVsync=False + single driver cap, MinSmoothedFrameRate=0, MaxAnisotropy=16. Keep PoolSize <= 2048 on 32-bit x86."
+    },
+    {
+      "id": "Unity_IL2CPP", "label": "Unity (IL2CPP)", "config_format": "menu_driver",
+      "file_patterns": ["UnityPlayer.dll", "GameAssembly.dll"], "dir_globs": ["*_Data/il2cpp_data"], "min_score": 4,
+      "config_hints": ["HKCU\\SOFTWARE\\<Company>\\<Game>", "%USERPROFILE%\\AppData\\LocalLow\\<Company>\\<Game>"],
+      "safe_strategy": "Use Borderless + single driver cap + GpuPreference=2 + in-game slider card (avoid editing opaque PlayerPrefs)."
+    },
+    {
+      "id": "Unity_Mono", "label": "Unity (Mono)", "config_format": "menu_driver",
+      "file_patterns": ["UnityPlayer.dll"], "dir_globs": ["*_Data/Managed"], "min_score": 3,
+      "config_hints": ["HKCU\\SOFTWARE\\<Company>\\<Game>", "%USERPROFILE%\\AppData\\LocalLow\\<Company>\\<Game>"],
+      "safe_strategy": "Use Borderless + single driver cap + GpuPreference=2 + in-game slider card."
+    },
+    {
+      "id": "Godot", "label": "Godot Engine", "config_format": "ini",
+      "ext_hits": [".pck"], "file_patterns": ["project.godot", "override.cfg"], "min_score": 2,
+      "config_hints": ["%APPDATA%\\Godot\\app_userdata\\<Game>\\settings.cfg", "override.cfg"],
+      "safe_strategy": "VSYNC_DISABLED + single driver cap, FSR2/Bilinear 3D scaling by GPU tier, tune SDFGI vs SSIL."
+    },
+    {
+      "id": "Northlight", "label": "Remedy Northlight", "config_format": "json",
+      "ext_hits": [".rmdp"], "file_patterns": ["renderer.ini", "rl_rmdwin10_f.dll", "renderer_rmdwin10_f.dll"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\renderer.ini"],
+      "safe_strategy": "Borderless (m_eWindowMode=1), match OS HDR, m_eVSync=0 + single driver cap, clean post-FX off, CNN DLSS at 1080p."
+    },
+    {
+      "id": "REDengine", "label": "CDPR REDengine", "config_format": "ini",
+      "dir_globs": ["content/content0", "r6/config", "bin/x64"], "ext_hits": [".bundle", ".archive"],
+      "file_patterns": ["redImageLib.dll", "witcher3.exe", "Cyberpunk2077.exe"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\CD Projekt Red\\<Game>\\user.settings"],
+      "safe_strategy": "DX12 vs DX11 by VRAM tier, RT off on <= 6 GB, Borderless + single driver cap."
+    },
+    {
+      "id": "RE_Engine", "label": "Capcom RE Engine", "config_format": "ini",
+      "file_patterns": ["re_chunk_000.pak"], "ext_hits": [".pak"], "min_score": 4,
+      "config_hints": ["<GameFolder>\\config.ini"],
+      "safe_strategy": "Leave ~1.5 GB free VRAM headroom on the in-game meter; single driver cap."
+    },
+    {
+      "id": "RAGE", "label": "Rockstar RAGE", "config_format": "xml",
+      "ext_hits": [".rpf"], "min_score": 4,
+      "config_hints": ["%USERPROFILE%\\Documents\\Rockstar Games\\<Game>\\settings.xml"],
+      "safe_strategy": "Keep FPS safely below engine physics-glitch ceilings, fit textures inside VRAM, single driver cap."
+    },
+    {
+      "id": "Creation_Engine", "label": "Bethesda Creation Engine", "config_format": "ini",
+      "ext_hits": [".esm", ".esp", ".bsa", ".ba2"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\My Games\\<Game>\\*Prefs.ini"],
+      "safe_strategy": "Enforce physics-safe 60 FPS cap (unless user explicitly runs a high-FPS physics fix)."
+    },
+    {
+      "id": "Source2", "label": "Valve Source 2", "config_format": "menu_driver",
+      "file_patterns": ["gameinfo.gi", "engine2.dll"], "ext_hits": [".vpk"], "min_score": 3,
+      "config_hints": ["Steam\\userdata\\<ID>\\<AppID>\\local\\cfg\\"],
+      "safe_strategy": "Reflex / Anti-Lag 2 + VRR or exact integer cap; keep shader cache warm."
+    },
+    {
+      "id": "Source", "label": "Valve Source (Legacy)", "config_format": "menu_driver",
+      "file_patterns": ["gameinfo.txt", "engine.dll"], "ext_hits": [".vpk"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\*\\cfg\\config.cfg"],
+      "safe_strategy": "Single clean cap aligned to display Hz."
+    },
+    {
+      "id": "Frostbite", "label": "EA Frostbite", "config_format": "menu_driver",
+      "dir_globs": ["Data/Win32"], "file_patterns": ["cas.cat"], "ext_hits": [".toc", ".cas", ".sb"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\<Game>\\settings\\PROFILEOPTIONS_profile"],
+      "safe_strategy": "Driver-level pacing + in-game slider card (RT off on <= 6 GB)."
+    },
+    {
+      "id": "Decima", "label": "Decima Engine", "config_format": "menu_driver",
+      "file_patterns": ["oo2core_7_win64.dll", "data/initial.bin"], "ext_hits": [".bin"],
+      "name_hints": ["death stranding", "horizon zero dawn", "horizon forbidden west"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\*\\graphicsconfig.cfg"],
+      "safe_strategy": "Borderless, match OS HDR, Quality DLSS/FSR/XeSS, single driver cap."
+    },
+    {
+      "id": "Anvil", "label": "Ubisoft Anvil / AnvilNext", "config_format": "menu_driver",
+      "ext_hits": [".forge"], "min_score": 4,
+      "config_hints": ["%USERPROFILE%\\Documents\\<Game>\\*.ini"],
+      "safe_strategy": "Volumetric Clouds Medium-High sweet spot on <= 8 GB GPUs + single driver cap."
+    },
+    {
+      "id": "CryEngine", "label": "CryEngine", "config_format": "menu_driver",
+      "file_patterns": ["CrySystem.dll", "CryRenderD3D11.dll"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\user.cfg"],
+      "safe_strategy": "Watch single-thread CPU limits and SVOGI VRAM cost + single driver cap."
+    },
+    {
+      "id": "idTech", "label": "id Tech", "config_format": "menu_driver",
+      "ext_hits": [".resources"], "file_patterns": ["base/pack000.resources", "virtualtextures"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Saved Games\\id Software\\<Game>\\base\\*.cfg"],
+      "safe_strategy": "Keep texture pool strictly inside VRAM headroom + single driver cap."
+    },
+    {
+      "id": "Apex_Avalanche", "label": "Avalanche Apex Engine", "config_format": "menu_driver",
+      "file_patterns": ["archives_win64/game0.tab", "archives_win64/game0.arc"], "ext_hits": [".arc", ".tab"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\settings.ini"],
+      "safe_strategy": "Borderless + single driver cap + avoid stacking overlays."
+    },
+    {
+      "id": "UnitedFront_Custom", "label": "Custom Archive Engine (Big/Bix)", "config_format": "menu_driver",
+      "file_patterns": ["Data/UI.big", "UI.big"], "ext_hits": [".big", ".bix"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\Data\\DisplaySettings.xml"],
+      "safe_strategy": "Avoid aggressive SSAA on <= 6 GB GPUs; single driver cap."
+    },
+    {
+      "id": "RenderWare", "label": "Criterion RenderWare (2000-2006)", "config_format": "menu_driver",
+      "ext_hits": [".img", ".txd", ".dff"], "dir_globs": ["MODELS"], "min_score": 4,
+      "config_hints": ["Documents\\* User Files\\*.set"],
+      "safe_strategy": "Lock exact 60 FPS (or 30 FPS if physics ties to frame rate), force 16x AF, watch 2 GB 32-bit LAA ceiling."
+    },
+    {
+      "id": "Unreal_2", "label": "Unreal Engine 1/2 (2000-2006)", "config_format": "ini",
+      "dir_globs": ["System", "StaticMeshes", "Textures"], "ext_hits": [".utx", ".usx", ".unr", ".ukx"], "min_score": 4,
+      "config_hints": ["<GameFolder>\\System\\*.ini"],
+      "safe_strategy": "Lock exact 60 FPS, force 16x AF, check DirectX June 2010 / dgVoodoo2 note if using older D3D8."
+    },
+    {
+      "id": "GoldSrc", "label": "Valve GoldSrc (1998-2003)", "config_format": "menu_driver",
+      "dir_globs": ["valve", "cstrike"], "ext_hits": [".wad", ".spr", ".mdl"], "min_score": 4,
+      "config_hints": ["<GameFolder>\\*\\config.cfg"],
+      "safe_strategy": "Keep OpenGL/Direct3D steady cap, 16x AF, disable frame-rate uncapping spikes."
+    },
+    {
+      "id": "idTech_3", "label": "id Tech 3 / Quake 3 Branch (2000-2005)", "config_format": "menu_driver",
+      "ext_hits": [".pk3"], "dir_globs": ["baseq3"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\*\\*.cfg"],
+      "safe_strategy": "Stable OpenGL cap matched to monitor Hz + 16x AF."
+    },
+    {
+      "id": "idTech_4", "label": "id Tech 4 / Doom 3 Branch (2004-2010)", "config_format": "menu_driver",
+      "ext_hits": [".pk4"], "dir_globs": ["base"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\base\\DoomConfig.cfg"],
+      "safe_strategy": "Original engine caps physics at 60 FPS; match 60 Hz or 120 Hz + 16x AF."
+    },
+    {
+      "id": "Aurora_Odyssey", "label": "BioWare Aurora / Odyssey (2002-2007)", "config_format": "ini",
+      "dir_globs": ["override", "modules"], "ext_hits": [".bif", ".erf", ".hak"], "min_score": 4,
+      "config_hints": ["<GameFolder>\\*.ini"],
+      "safe_strategy": "Lock 60 FPS (classic physics), check OpenGL/Win11 alt-tab borderless & 16x AF."
+    },
+    {
+      "id": "Lithtech", "label": "Monolith Lithtech (2000-2007)", "config_format": "menu_driver",
+      "ext_hits": [".rez", ".ltb"], "min_score": 3,
+      "config_hints": ["%PUBLIC%\\Documents\\Monolith Productions\\*\\settings.cfg"],
+      "safe_strategy": "Watch legacy DirectInput/HID polling stutter on Win11; lock 60 FPS + 16x AF."
+    },
+    {
+      "id": "Gamebryo", "label": "Gamebryo (2005-2011)", "config_format": "ini",
+      "dir_globs": ["Data"], "ext_hits": [".nif", ".bsa", ".esm"], "min_score": 4,
+      "config_hints": ["%USERPROFILE%\\Documents\\My Games\\*\\*Prefs.ini"],
+      "safe_strategy": "Physics-safe 60 FPS cap, check 32-bit LAA (4 GB flag), keep shadows balanced."
+    },
+    {
+      "id": "SAGE", "label": "EA SAGE Engine (2003-2009)", "config_format": "menu_driver",
+      "ext_hits": [".big"], "file_patterns": ["Art.big", "Audio.big", "INI.big"], "min_score": 4,
+      "config_hints": ["%USERPROFILE%\\Documents\\Command and Conquer*\\Options.ini"],
+      "safe_strategy": "Older RTS simulation ties speed to FPS (30-60 lock); verify DirectX June 2010."
+    },
+    {
+      "id": "Chrome_Engine", "label": "Techland Chrome Engine (2006-2014)", "config_format": "menu_driver",
+      "file_patterns": ["engine_x86_rwdi.dll", "engine_x64_rwdi.dll"], "ext_hits": [".scr"], "dir_globs": ["DW"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\*\\out\\settings\\video.scr"],
+      "safe_strategy": "Trim heavy draw distance / shadows on laptops; single driver cap."
+    },
+    {
+      "id": "MT_Framework", "label": "Capcom MT Framework (2006-2014)", "config_format": "ini",
+      "dir_globs": ["nativePC", "nativePC_win32"], "ext_hits": [".arc"], "min_score": 3,
+      "config_hints": ["%LOCALAPPDATA%\\CAPCOM\\*\\config.ini"],
+      "safe_strategy": "Single driver cap aligned to Hz, FXAA/SMAA over MSAA, keep 16x AF."
+    },
+    {
+      "id": "IW_Engine", "label": "Infinity Ward IW Engine", "config_format": "menu_driver",
+      "ext_hits": [".ff", ".iwd"], "dir_globs": ["zone"], "min_score": 4,
+      "config_hints": ["<GameFolder>\\players\\config.cfg"],
+      "safe_strategy": "Anti-cheat common on newer entries (read-only lock!); single cap + Reflex/Anti-Lag."
+    },
+    {
+      "id": "Snowdrop", "label": "Ubisoft Snowdrop", "config_format": "menu_driver",
+      "ext_hits": [".sdfdata", ".sdftoc"], "dir_globs": ["rogue/sdf"], "min_score": 3,
+      "config_hints": ["%USERPROFILE%\\Documents\\My Games\\*\\state.cfg"],
+      "safe_strategy": "Keep Volumetric Fog Medium-High and RT off on <= 6 GB VRAM."
+    },
+    {
+      "id": "Fox_Engine", "label": "Kojima Fox Engine", "config_format": "menu_driver",
+      "ext_hits": [".dat", ".fpk", ".pftxs"], "file_patterns": ["mgsvtpp.exe"], "min_score": 4,
+      "config_hints": ["Steam\\userdata\\<ID>\\<AppID>\\local\\*"],
+      "safe_strategy": "Native 60 FPS lock matches engine design cleanly."
+    },
+    {
+      "id": "X_Ray", "label": "GSC X-Ray Engine (2007-2011)", "config_format": "menu_driver",
+      "ext_hits": [".db0", ".db1"], "file_patterns": ["xrCore.dll", "xrEngine.exe"], "min_score": 3,
+      "config_hints": ["<GameFolder>\\_appdata_\\user.ltx"],
+      "safe_strategy": "Check 32-bit LAA + single-thread CPU shadow cost; lock 60 FPS."
+    }
+  ]
+}

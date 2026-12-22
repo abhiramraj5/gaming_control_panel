@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-22",
+  "issues": [
+    {
+      "id": "crash_access_violation",
+      "category": "crash",
+      "keywords": ["crash", "0xc0000005", "access violation", "ctd", "desktop", "coherentgt", "overlay"],
+      "title": "Random Crash / Access Violation (0xC0000005)",
+      "root_causes": [
+        "Stacked overlays (Steam + NVIDIA + Game Bar + RTSS + Overwolf) hooking the same swapchain or UI DLL (e.g., CoherentGTCore.dll).",
+        "OEM audio enhancers (Nahimic, A-Volute, ASUS Sonic Studio) injecting incompatible hooks into DX11/Wwise titles.",
+        "Control Flow Guard (CFG) / ASLR interaction or corrupted game files."
+      ],
+      "fixes": [
+        "Keep strictly ONE overlay active (disable GameDVR/Xbox Game Bar capture and redundant overlays).",
+        "Temporarily pause OEM audio enhancer services (Nahimic/Sonic Studio) when testing crashes.",
+        "Verify game files in Steam/launcher and inspect faulting module in crash dump or Event Viewer."
+      ],
+      "applies_to_modes": ["gaming", "recording"]
+    },
+    {
+      "id": "crash_physx_ue3",
+      "category": "crash",
+      "keywords": ["physx", "physxcore", "nxscene", "createactor", "museum", "iceberg", "arkham", "ue3", "0x00e839cb"],
+      "title": "UE3 / DX11 PhysX NULL Actor Crash & 32-bit VAS Exhaustion",
+      "root_causes": [
+        "Hardware PhysX cloth/paper actors return NULL in PhysXCore!NxScene::createActor, dereferenced by 32-bit DX11 engines.",
+        "Setting PoolSize=4096 overflows the ~3.5 GB 32-bit virtual address ceiling."
+      ],
+      "fixes": [
+        "Set PhysXLevel=0 (mandatory on DX11 stability builds).",
+        "Keep PoolSize <= 2048 MB (1024-1536 MB on <=4 GB VRAM or <=9 GB RAM)."
+      ],
+      "applies_to_modes": ["gaming"]
+    },
+    {
+      "id": "crash_tdr_device_hung",
+      "category": "crash",
+      "keywords": ["tdr", "0x887a0006", "0x887a0005", "device hung", "device removed", "nvlddmkm", "amdkmdag", "igdkmd64", "driver reset"],
+      "title": "GPU Driver Reset / Device Hung or Removed (0x887A0005 / 0x887A0006)",
+      "root_causes": [
+        "Heavy shader compile or VRAM spill stalls the GPU beyond Windows' default 2-second TDR timeout.",
+        "Unstable GPU overclock/undervolt, overheating VRMs, or corrupted driver install."
+      ],
+      "fixes": [
+        "Ensure AC power is plugged in, remove GPU OCs/undervolts, and clean-install GPU driver.",
+        "Raise TdrDelay=10 and TdrDdiDelay=10 (requires user approval + reboot) only if GPU is healthy and not overheating.",
+        "Lower Ray Tracing, Volumetrics, and Texture tier to keep ~1.0-1.5 GB VRAM free."
+      ],
+      "applies_to_modes": ["gaming", "recording"]
+    },
+    {
+      "id": "crash_vcruntime_dlc_tfc",
+      "category": "crash",
+      "keywords": ["vcruntime", "msvcp", "missing dll", "tfc", "i/o failure", "dlc", "corrupt"],
+      "title": "Missing Visual C++ Runtime or DLC/Archive I/O Failure",
+      "root_causes": [
+        "Outdated/corrupted Visual C++ 2015-2022 Redistributable (x86/x64).",
+        "Missing or misaligned DLC .tfc/.pak archive path (common in legacy UE3 ports)."
+      ],
+      "fixes": [
+        "Repair both x86 and x64 Microsoft Visual C++ 2015-2022 Redistributables.",
+        "Verify game integrity in Steam; check if the DLC file exists inside DLC\\ instead of CookedPCConsole\\."
+      ],
+      "applies_to_modes": ["gaming"]
+    },
+    {
+      "id": "black_screen_type_a_hdr_mpo",
+      "category": "black_screen",
+      "keywords": ["black screen", "hdr", "mpo", "flicker", "1b8", "alt-tab", "alt tab", "exclusive fullscreen", "sdr"],
+      "title": "Black Screen Type A — HDR/SDR Mismatch, MPO Flicker, or Fullscreen Swap",
+      "root_causes": [
+        "In-game HDR enabled on an SDR laptop panel or mismatch with Windows HDREnabled=0.",
+        "Windows Multi-Plane Overlay (MPO) glitches on mixed-refresh or hybrid Optimus/MUX laptops."
+      ],
+      "fixes": [
+        "Match in-game HDR strictly to Windows HDR state (OFF on SDR displays).",
+        "Switch game to Borderless Windowed (and enable Windows 'Optimizations for windowed games' / SwapEffectUpgradeEnable=1).",
+        "If black flicker persists on Alt-Tab, test disabling Windows MPO (OverlayTestMode=5, user-approved + reboot)."
+      ],
+      "applies_to_modes": ["gaming", "work"]
+    },
+    {
+      "id": "black_screen_type_b_volumetric",
+      "category": "black_screen",
+      "keywords": ["black screen", "hud visible", "outlines visible", "volumetric", "fog", "nan", "northlight", "control"],
+      "title": "Black Screen Type B — 3D World Black with Visible HUD/Outlines (Fog NaN)",
+      "root_causes": [
+        "Floating-point NaN inside DX12 volumetric lighting / temporal blur buffer corrupts the 3D scene pass while 2D HUD still draws."
+      ],
+      "fixes": [
+        "Immediate in-game recovery: pause (ESC) -> Display/Graphics -> toggle Volumetric Lighting OFF and back ON (flushes NaN buffer).",
+        "Keep Volumetric Lighting at Medium and avoid unstable temporal fog blur if repeated."
+      ],
+      "applies_to_modes": ["gaming"]
+    },
+    {
+      "id": "black_screen_type_c_launch_hang",
+      "category": "black_screen",
+      "keywords": ["black screen", "startup", "launch", "won't start", "splash", "hang", "freeze", "igpu"],
+      "title": "Black Screen Type C — Launch Hang / Wrong GPU Adapter / Intro Video Codec",
+      "root_causes": [
+        "Hybrid laptop launched a DX11/DX12 game on the iGPU with incompatible driver state or stalled on a Bink/WMV intro codec.",
+        "Background overlay hook hung during swapchain creation."
+      ],
+      "fixes": [
+        "Force High Performance (dGPU) per-app in Windows Graphics Settings (GpuPreference=2).",
+        "Disable Steam/NVIDIA/Game Bar overlays briefly to isolate launch hooks; check antivirus Controlled Folder Access."
+      ],
+      "applies_to_modes": ["gaming"]
+    },
+    {
+      "id": "screen_tearing",
+      "category": "tearing",
+      "keywords": ["tear", "tearing", "screen tearing", "horizontal line", "vsync", "v-sync"],
+      "title": "Screen Tearing (Horizontal Split Across Motion)",
+      "root_causes": [
+        "Both in-game V-Sync and GPU driver V-Sync are OFF without VRR/FreeSync/G-SYNC active.",
+        "FPS exceeds the monitor's VRR ceiling (e.g., 150 FPS on a 144 Hz panel)."
+      ],
+      "fixes": [
+        "Golden Pacing Rule: set in-game V-Sync OFF + GPU driver V-Sync ON + ONE frame-rate cap.",
+        "On VRR/G-SYNC/FreeSync panels, cap at max_hz - 3 (e.g., 141 on 144 Hz) to stay inside the tear-free window."
+      ],
+      "applies_to_modes": ["gaming", "recording"]
+    },
+    {
+      "id": "sync_pulldown_judder",
+      "category": "sync",
+      "keywords": ["judder", "144hz", "165hz", "60fps", "60 fps", "pulldown", "sync", "pacing", "uneven", "choppy"],
+      "title": "144 Hz / 165 Hz Pulldown Judder & Bad Frame Pacing",
+      "root_causes": [
+        "144 / 60 = 2.4 and 165 / 60 = 2.75 are non-integers: frames hold for alternating 2 and 3 refreshes when VRR is inactive.",
+        "Stacking two frame limiters (e.g., in-game cap + RTSS + driver cap) causes colliding wait loops."
+      ],
+      "fixes": [
+        "Without VRR: switch display to 60 Hz (1:1) or 120 Hz (2:1) for 60 FPS — OR stay at 144 Hz and cap at 72 FPS (2:1).",
+        "With VRR verified active in GPU driver panel (especially on Hybrid Optimus laptops): cap inside Vmin..Vmax (Hz-3 or cool 60/72/90).",
+        "Keep strictly ONE frame limiter active."
+      ],
+      "applies_to_modes": ["gaming", "recording"]
+    },
+    {
+      "id": "stutter_vram_spill",
+      "category": "stutter",
+      "keywords": ["stutter", "stuttering", "shutter", "shuttering", "blurry", "clay", "vram", "paging", "memory", "fps drop", "1% low"],
+      "title": "Stuttering / Blurry Textures / Sudden 1% Low Collapses (VRAM Spill)",
+      "root_causes": [
+        "Textures + Ray Tracing + Shadow maps + background browser/AI model exceed GPU VRAM, forcing PCIe paging to system RAM.",
+        "Always-resident local LLM (3-4B Q4 eats ~2.5-3.6 GB VRAM) left loaded while gaming."
+      ],
+      "fixes": [
+        "Always unload local AI models before gaming (keep_alive: 0).",
+        "Drop Textures, Ray Tracing, Volumetric Fog, or SSR one tier to keep ~1.0-1.5 GB VRAM free.",
+        "Close GPU-accelerated browsers/tabs on <=6 GB VRAM or <=9 GB RAM laptops."
+      ],
+      "applies_to_modes": ["gaming", "recording"]
+    },
+    {
+      "id": "stutter_cpu_ecore_hdd_cfg",
+      "category": "stutter",
+      "keywords": ["stutter", "shutter", "traversal", "shader", "hdd", "e-core", "p-core", "hybrid", "affinity", "defender", "cfg"],
+      "title": "Traversal Stutter, Shader Hitches & Hybrid E-Core Scheduling",
+      "root_causes": [
+        "Legacy DX9/DX11/UE3 worker threads land on slower Efficiency (E) cores on hybrid CPUs.",
+        "Mechanical HDD seek latency, real-time Defender scans on huge archive files, or first-run DX12/UE5 shader compilation.",
+        "Windows CFG (Control Flow Guard) overhead on sensitive older binaries."
+      ],
+      "fixes": [
+        "Install open-world games on SSD/NVMe (detected non-admin via seek-penalty IOCTL).",
+        "Apply P-core affinity mask (/affinity <HEX>) via original Steam Launch Options on hybrid CPUs (zero duplicate EXEs).",
+        "Wait 2-3 minutes after major updates for DX12/UE5 shader warm-up; never interrupt shader compilation."
+      ],
+      "applies_to_modes": ["gaming"]
+    },
+    {
+      "id": "recording_capture_hitches",
+      "category": "recording",
+      "keywords": ["record", "recording", "shadowplay", "obs", "alt+z", "capture", "stream", "glitch", "encode"],
+      "title": "Minor Glitches / Micro-Hitches While Recording at 60 FPS",
+      "root_causes": [
+        "Recording at 60 FPS while Windows runs at 144 Hz (2.4:1 mismatch) produces uneven frame captures.",
+        "ShadowPlay Desktop Capture (DwmDvrEnabledV1=1) + Borderless mode or Windows GameDVR running simultaneously causes double DWM/encoder contention."
+      ],
+      "fixes": [
+        "Switch Windows refresh rate to 60 Hz (exact 1:1) or 120 Hz (exact 2:1) before recording 60 FPS.",
+        "Turn ShadowPlay Desktop Capture OFF during Borderless gameplay, and keep Windows GameDVR OFF."
+      ],
+      "applies_to_modes": ["recording"]
+    },
+    {
+      "id": "thermal_throttling_battery",
+      "category": "thermals",
+      "keywords": ["hot", "heat", "thermal", "throttle", "throttling", "fan", "loud", "battery", "drain", "unplugged", "work", "daily"],
+      "title": "Overheating, Thermal Throttling & Fast Battery Drain on Laptops",
+      "root_causes": [
+        "Uncapped FPS pushes GPU/CPU to 100% continuously in a thin laptop chassis.",
+        "Gaming unplugged on battery or running daily work tasks on dGPU High Performance mode."
+      ],
+      "fixes": [
+        "Gaming: ALWAYS plug in AC, cap FPS to cool synced target (60/72 FPS), lift rear chassis for intake airflow, lower Volumetrics/SSR.",
+        "Daily / Work Mode: use Balanced power mode, iGPU for browsers/office/PDFs, 60 Hz refresh on battery, close game launchers, enable 80% battery charge limit if OEM software supports it."
+      ],
+      "applies_to_modes": ["gaming", "work", "battery"]
+    },
+    {
+      "id": "vendor_amd_intel_pitfalls",
+      "category": "driver",
+      "keywords": ["amd", "adrenalin", "enhanced sync", "hypr-rx", "chill", "afmf", "intel", "arc", "endurance", "rebar", "xess", "freesync"],
+      "title": "AMD Adrenalin & Intel Arc / Graphics Software Common Traps",
+      "root_causes": [
+        "AMD Enhanced Sync causes micro-stutter on dips; global HYPR-RX forces RSR blur on native screens; Chill conflicts with Anti-Lag on the same profile.",
+        "Intel Endurance Gaming throttles clocks when left ON while plugged into AC; Intel Arc loses large FPS without BIOS ReBAR."
+      ],
+      "fixes": [
+        "AMD: FreeSync ON + Anti-Lag ON + Enhanced Sync OFF + AFMF 2 only when base FPS >= 50-60 on >60 Hz.",
+        "Intel: ReBAR ON in BIOS (Arc dGPU), Endurance Gaming OFF on AC / ON on battery, XeSS Quality."
+      ],
+      "applies_to_modes": ["gaming", "battery"]
+    }
+  ]
+}

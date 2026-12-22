@@ -1,0 +1,76 @@
+{
+  "engines": {
+    "Northlight (Remedy)": {
+      "keep": ["Textures (VRAM-safe)", "LOD Detail", "Anisotropic Filtering 16x", "SpotLights / Foliage"],
+      "tune_first": ["Volumetric Lighting", "SSR", "Ray Tracing", "Render Resolution / DLSS/FSR"],
+      "turn_off": ["Film Grain", "Vignette", "Depth of Field", "Motion Blur"],
+      "laptop_note": "DX12 benefits strongly from a VRAM-budget guard on 6 GB GPUs; toggle Volumetric Lighting if Type B fog blackout occurs."
+    },
+    "Unreal Engine 3 (Rocksteady)": {
+      "keep": ["Detail Mode / LOD", "Textures (within 32-bit pool <=2048 MB)", "Anisotropic Filtering 16x"],
+      "tune_first": ["DX11 Tessellation", "Shadows", "Hardware PhysX (keep OFF on DX11 stability builds)"],
+      "turn_off": ["Motion Blur", "Depth of Field", "Excessive PhysX Debris"],
+      "laptop_note": "32-bit DX11 games hit a ~3.5 GB virtual address limit; cap pool size safely and prefer SSD + P-core affinity."
+    },
+    "Unreal Engine 4/5": {
+      "keep": ["Textures (VRAM-safe)", "Anisotropic Filtering 16x", "Anti-Aliasing via upscaler (TSR/DLSS/FSR/XeSS)"],
+      "tune_first": ["Lumen / Global Illumination", "Virtual Shadows / Shadow Quality", "Volumetric Fog", "View Distance"],
+      "turn_off": ["Motion Blur", "Film Grain", "Chromatic Aberration", "Ray Tracing on <=6 GB VRAM"],
+      "laptop_note": "First-run traversal shader stutter is normal on UE4/5 DX12; avoid interrupting initial shader warm-up and install on SSD."
+    },
+    "Unity": {
+      "keep": ["Texture Quality (within VRAM)", "Anisotropic Filtering 16x", "Render Scale 100% if GPU allows"],
+      "tune_first": ["Shadow Resolution & Cascades", "Volumetric Fog / Post Bloom", "Anti-Aliasing"],
+      "turn_off": ["Motion Blur", "Depth of Field", "Film Grain"],
+      "laptop_note": "Prefer Exclusive Fullscreen or Windows SwapEffectUpgradeEnable=1 Borderless with a single external frame limiter."
+    },
+    "Godot": {
+      "keep": ["Textures", "Anisotropic Filtering"],
+      "tune_first": ["SDFGI / Volumetric Fog", "Shadow Atlas Size", "MSAA / Upscaling"],
+      "turn_off": ["Glow/DOF bloat on iGPUs", "V-Sync stacking"],
+      "laptop_note": "On older iGPUs check Compatibility (OpenGL) vs Forward+ (Vulkan) if driver glitches appear."
+    },
+    "REDengine": {
+      "keep": ["Textures (VRAM-safe)", "Anisotropic Filtering 16x", "Crowd Density Medium on 4-6C CPUs"],
+      "tune_first": ["Volumetric Fog", "Screen Space Reflections", "Cascaded Shadows", "Ray Tracing"],
+      "turn_off": ["Film Grain", "Chromatic Aberration", "Motion Blur", "Depth of Field"],
+      "laptop_note": "CPU-heavy dense hubs benefit from P-core affinity on hybrid laptops and SSD streaming."
+    },
+    "Decima": {
+      "keep": ["Textures (within VRAM)", "Model Detail", "Anisotropic Filtering 16x"],
+      "tune_first": ["Shadows", "Volumetric Clouds/Fog", "Ambient Occlusion", "Upscaling"],
+      "turn_off": ["Motion Blur", "Chromatic Aberration", "Film Grain"],
+      "laptop_note": "Watch memory commits on 8 GB RAM laptops; keep DLSS/FSR/XeSS Quality enabled for smooth 60 FPS."
+    },
+    "RE Engine": {
+      "keep": ["Mesh Quality", "Anisotropic Filtering 16x", "Textures matching actual VRAM slider (stay <=80% bar)"],
+      "tune_first": ["Shadow Quality", "Volumetric Lighting", "Ray Tracing", "Subsurface Scattering"],
+      "turn_off": ["Motion Blur", "Film Grain", "Lens Distortion"],
+      "laptop_note": "RE Engine's texture pool slider maps directly to VRAM — never exceed the orange/red budget indicator."
+    },
+    "Apex (Avalanche)": {
+      "keep": ["Textures (within VRAM)", "LOD", "Anisotropic Filtering 16x"],
+      "tune_first": ["Shadows", "Volumetric Fog", "Reflections"],
+      "turn_off": ["Motion Blur", "Depth of Field"],
+      "laptop_note": "Cap FPS cleanly to avoid physics quirks and runaway laptop fan noise."
+    },
+    "UFG Engine (SDDE)": {
+      "keep": ["Textures", "World Density Medium/High", "Anisotropic Filtering 16x"],
+      "tune_first": ["AAQuality (avoid Extreme SSAA)", "Shadows", "SSAO"],
+      "turn_off": ["Motion Blur"],
+      "laptop_note": "SSAA Extreme destroys laptop framerates; Normal/High AA + external 60/72 cap stays cool and crisp."
+    },
+    "Source / Source 2": {
+      "keep": ["Textures", "Model/Shader Detail", "Anisotropic Filtering 16x"],
+      "tune_first": ["Shadow Quality", "MSAA / Upscaling", "Volumetric Fog (Source 2)"],
+      "turn_off": ["Motion Blur", "Film Grain"],
+      "laptop_note": "Often CPU-bound on competitive laptops; keep background overlays minimal and disable unnecessary FPS uncapping if thermals spike."
+    },
+    "Generic / Unknown": {
+      "keep": ["Textures (VRAM-safe)", "Anisotropic Filtering 16x", "Geometry / LOD Detail"],
+      "tune_first": ["Volumetric Fog/Clouds", "Shadows", "Screen Space Reflections", "Ray Tracing", "Upscaler (DLSS/FSR/XeSS)"],
+      "turn_off": ["Motion Blur", "Film Grain", "Depth of Field", "Chromatic Aberration", "Vignette"],
+      "laptop_note": "Use ONE frame-rate cap matching an exact divisor of your screen Hz (or VRR) and install heavy games on an SSD."
+    }
+  }
+}

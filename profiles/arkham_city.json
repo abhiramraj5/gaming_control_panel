@@ -1,0 +1,23 @@
+{
+  "game": "Batman: Arkham City GOTY",
+  "aliases": ["arkham city", "batmanac"],
+  "steam_app_id": "200260",
+  "engine": "Unreal Engine 3 (Rocksteady)",
+  "config_file": "BmEngine.ini",
+  "binary_arch": "Win32 (LAA 32-bit ~3.5 GB VAS ceiling)",
+  "engine_ini_schema": {
+    "PhysXLevel": { "type": "int", "min": 0, "max": 0 },
+    "PoolSize": { "type": "int", "min": 512, "max": 2048 },
+    "OneFrameThreadLag": { "type": "bool" },
+    "bInitializeShadersOnDemand": { "type": "bool" },
+    "bEnableAsyncDefrag": { "type": "bool" },
+    "AllowD3D11": { "type": "bool" },
+    "bUseVSync": { "type": "bool" },
+    "MaxSmoothedFrameRate": { "type": "int", "min": 30, "max": 240 }
+  },
+  "mandatory_safety_rules": [
+    "PhysXLevel=0 is mandatory in DX11: higher levels can trigger NULL NxActor dereference crashes (e.g., Museum/Iceberg Lounge cloth actors).",
+    "Never set PoolSize=4096: BatmanAC.exe is 32-bit (~3.5 GB VAS), so oversized pools cause out-of-memory crashes. Keep PoolSize <= 2048 MB.",
+    "Disable CFG/ForceRelocateImages per-exe if stutter occurs on modern Windows 10/11, and pin P-cores via Steam Launch Options on Intel Hybrid CPUs."
+  ]
+}

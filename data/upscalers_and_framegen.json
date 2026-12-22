@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-21",
+  "upscalers": {
+    "nvidia_rtx_1080p": "DLSS Quality (compare legacy CNN vs Transformer if hair fizzle or ringing appears; avoid blind global overrides).",
+    "nvidia_rtx_1440p_4k": "DLSS Quality (Transformer preset shines at 1440p/4K; DLAA when headroom allows).",
+    "amd_modern": "FSR 3.1 / FSR 4 Quality (Balanced on 4 GB/handheld). Prefer in-game FSR over driver RSR.",
+    "amd_legacy": "FSR 2 / Intel XeSS (DP4a) Quality-Balanced.",
+    "intel_arc": "Intel XeSS (XMX hardware accelerated) Quality or Balanced.",
+    "intel_igpu": "Intel XeSS DP4a / FSR 2 Balanced-Performance at 720p-900p.",
+    "ue5_fallback": "UE5 TSR (67-83% Screen Percentage) when vendor upscalers are unavailable."
+  },
+  "frame_generation": {
+    "min_base_fps": 50,
+    "absolute_min_base_fps": 45,
+    "forbid_on_fixed_60hz": true,
+    "require_low_latency": true,
+    "notes": [
+      "Always achieve 50-60+ base FPS FIRST with Reflex / Anti-Lag 2 ON before enabling Frame Generation.",
+      "Cap final output FPS below VRR ceiling (max_hz - 3).",
+      "Do NOT enable 2x Frame Generation on fixed 60 Hz screens or competitive shooters."
+    ]
+  },
+  "optional_reference_utilities": [
+    {"name": "OptiScaler", "purpose": "Open-source upscaler swapper (DLSS/FSR/XeSS) for single-player games. NOT bundled or injected by this tool."},
+    {"name": "Special K", "purpose": "Universal frame pacing/HDR tool for older broken ports. NOT bundled; never use on anti-cheat games."},
+    {"name": "Intel PresentMon v2", "purpose": "Industry-standard frame-time & GPU/CPU bottleneck CSV capture. Supported natively by telemetry.py."}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-21",
+  "windows_native": {
+    "registry_path": "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences",
+    "gpu_preference_dgpu": "GpuPreference=2;",
+    "applies_to": ["nvidia", "amd", "intel"],
+    "requires_admin": false
+  },
+  "nvidia": {
+    "vendor_name": "NVIDIA GeForce / RTX",
+    "programmatic_api": "nvapi64.dll (DRS per-game profile, opt-in with JSON backup & rollback)",
+    "drs_settings": [
+      {"name": "Max Frame Rate", "id_hex": "0x10835002", "value_rule": "target_fps_uint32", "benefit": "Single ultra-flat driver limiter"},
+      {"name": "Vertical Sync", "id_hex": "0x00A879CF", "value_hex": "0x47814940", "label": "Force ON", "benefit": "Tear-free ceiling guard (pair with in-game V-Sync OFF)"},
+      {"name": "VSync Tear Control", "id_hex": "0x005A375C", "value_hex": "0x96861077", "adaptive_hex": "0x99941284", "label": "Standard", "benefit": "Clean VRR/capped pacing"},
+      {"name": "Low Latency Mode", "id_hex": "0x007BA09E", "value_int": 1, "ultra_int": 2, "label": "ON", "benefit": "Reduces render queue lag (in-game Reflex supersedes it)"},
+      {"name": "Power Management Mode", "id_hex": "0x1057EB71", "value_int": 1, "battery_int": 0, "label": "Prefer Maximum Performance (AC)", "benefit": "Prevents downclock stutters on AC; Normal on battery"},
+      {"name": "Anisotropic Filtering Mode", "id_hex": "0x10D2BB16", "value_int": 1, "label": "User-Defined", "benefit": "Overrides blurry legacy filtering"},
+      {"name": "Anisotropic Filtering Level", "id_hex": "0x101E61A9", "value_int": 16, "label": "16x", "benefit": "Sharp oblique textures at near-zero FPS cost"},
+      {"name": "DLSS SR Override Flags", "id_hex": "0x10E41E01", "value_int": 0, "label": "Use 3D Application Setting", "benefit": "Prevents global Transformer ringing at 1080p"},
+      {"name": "DLSS SR Override Preset", "id_hex": "0x10E41E02", "value_int": 0, "label": "Use 3D Application Setting", "benefit": "Lets each game use the verified DLSS preset"}
+    ],
+    "manual_checklist": [
+      "Enable G-SYNC for Windowed & Fullscreen mode if your panel supports VRR with dGPU scanout.",
+      "Set Shader Cache Size to 10 GB (if SSD has plenty of free space) to prevent shader re-compilation stutter.",
+      "Inside games supporting NVIDIA Reflex: enable Reflex ON (On + Boost only when CPU-bound)."
+    ]
+  },
+  "amd": {
+    "vendor_name": "AMD Radeon",
+    "programmatic_api": "ADLX SDK (native C++/Pybind for global toggles; per-game UI checklist provided honestly)",
+    "checklist": [
+      {"setting": "Radeon Anti-Lag / Anti-Lag 2", "single_player": "Enabled (prefer in-game Anti-Lag 2)", "battery": "Enabled", "why": "Lowers CPU-GPU queue latency without FPS loss."},
+      {"setting": "AMD FreeSync (Display tab)", "single_player": "Enabled", "battery": "Enabled", "why": "Eliminates screen tearing and pulldown judder."},
+      {"setting": "Radeon Chill", "single_player": "Optional (Min = Max = Target FPS for cool cap)", "battery": "Enabled (40-60 FPS)", "why": "Acts as a low-heat frame cap on casual/single-player games (OFF for competitive)."},
+      {"setting": "Radeon Boost", "single_player": "Disabled", "battery": "Optional", "why": "Dynamic resolution shifts can blur motion and jitter HUD clarity."},
+      {"setting": "Enhanced Sync", "single_player": "Disabled", "battery": "Disabled", "why": "Can micro-stutter on dips; use FreeSync + one cap instead."},
+      {"setting": "Fluid Motion Frames 2 (AFMF 2)", "single_player": "Optional ONLY if base FPS >= 50-60 and Hz > 60", "battery": "Disabled", "why": "Adds latency/artifacts below 50 base FPS; never use on fixed 60 Hz."},
+      {"setting": "Radeon Image Sharpening", "single_player": "Enabled (10-20%)", "battery": "Enabled (10%)", "why": "Crisp edge clarity with near-zero GPU cost."},
+      {"setting": "Texture Filtering Quality", "single_player": "Standard (or Performance)", "battery": "Performance", "why": "Clean sampling with mild savings."},
+      {"setting": "Surface Format Optimization", "single_player": "Enabled", "battery": "Enabled", "why": "Safe default bandwidth optimization."},
+      {"setting": "Wait for Vertical Refresh", "single_player": "Always Off (with FreeSync + cap)", "battery": "Off", "why": "Prevents double-buffering lag spikes."}
+    ]
+  },
+  "intel": {
+    "vendor_name": "Intel Arc / Core Ultra / Iris Xe",
+    "programmatic_api": "IGCL SDK (native C/C++ SDK; Windows GpuPreference + checklist provided honestly)",
+    "checklist": [
+      {"setting": "Adaptive Sync", "single_player": "Enabled", "battery": "Enabled", "why": "Eliminates screen tearing and uneven cadence inside VRR."},
+      {"setting": "Low Latency Mode", "single_player": "Enabled", "battery": "Auto", "why": "Minimizes queued frame latency."},
+      {"setting": "Endurance Gaming", "single_player": "Disabled on AC!", "battery": "Enabled on Battery", "why": "Endurance Gaming throttles clocks/FPS dynamically and causes stutter on AC."},
+      {"setting": "Intel XeSS (in-game)", "single_player": "Quality (Balanced on iGPU/4 GB)", "battery": "Balanced / Performance", "why": "XMX-accelerated crisp upscaling on Arc; DP4a fallback everywhere else."},
+      {"setting": "Resizable BAR (ReBAR)", "single_player": "ON in BIOS (Critical for Arc dGPU!)", "battery": "ON", "why": "Intel Arc GPUs suffer severe FPS loss without ReBAR enabled."},
+      {"setting": "Frame Cap", "single_player": "One exact synced cap (60 / 72 / Hz-3)", "battery": "30-60 FPS", "why": "Keeps frame pacing flat and laptop temperatures calm."}
+    ]
+  }
+}
